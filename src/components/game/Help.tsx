@@ -63,6 +63,11 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
         <a className="more-link" href={MORE_INFO} target="_blank" rel="noopener noreferrer">
           <Label>The Ten Plagues</Label>
         </a>
+        <p className="text-sm text-muted">— not an official publication of Jehovah’s Witnesses.</p>
+        <p className="text-sm text-muted">
+          Information source jw.org, including Learn From the Bible lessons 19–21 and the summary “Egypt’s Gods
+          and the Ten Plagues.”
+        </p>
       </div>
     </div>
   );
