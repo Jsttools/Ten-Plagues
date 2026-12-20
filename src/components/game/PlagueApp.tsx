@@ -9,6 +9,26 @@ import { OrderMode } from "./OrderMode";
 import { Record } from "./Record";
 import { Label, Stars } from "./ui";
 
+const TYPE_KEY = "ten-plagues-type";
+const TYPE_MIN = -2;
+const TYPE_MAX = 4;
+
+function readTypeStep() {
+  if (typeof localStorage === "undefined") return 0;
+  const raw = Number(localStorage.getItem(TYPE_KEY));
+  if (!Number.isFinite(raw)) return 0;
+  return Math.min(TYPE_MAX, Math.max(TYPE_MIN, Math.round(raw)));
+}
+
+function applyTypeStep(step: number) {
+  document.documentElement.style.fontSize = `${100 + step * 12.5}%`;
+  try {
+    localStorage.setItem(TYPE_KEY, String(step));
+  } catch {
+    /* private mode */
+  }
+}
+
 type Mode = "title" | "journey" | "order" | "effect" | "gods" | "record" | "help";
 
 function useReducedMotion() {
@@ -27,10 +47,14 @@ export function PlagueApp() {
   const [save, setSave] = useState<Save>(EMPTY);
   const [mode, setMode] = useState<Mode>("title");
   const [confirmErase, setConfirmErase] = useState(false);
+  const [typeStep, setTypeStep] = useState(0);
   const reduced = useReducedMotion();
 
   useEffect(() => {
     document.documentElement.style.setProperty("--title-art", `url("${ART.nile}")`);
+    const step = readTypeStep();
+    setTypeStep(step);
+    applyTypeStep(step);
     const loaded = loadSave();
     setSave(loaded);
     setMuted(loaded.muted);
@@ -48,6 +72,12 @@ export function PlagueApp() {
     });
   }
 
+  function changeType(next: number) {
+    const step = Math.min(TYPE_MAX, Math.max(TYPE_MIN, next));
+    setTypeStep(step);
+    applyTypeStep(step);
+  }
+
   function toggleMute() {
     update((current) => ({ ...current, muted: !current.muted }));
   }
@@ -60,7 +90,29 @@ export function PlagueApp() {
       {mode === "title" && (
         <main className="title-hero flex min-h-dvh flex-col justify-end">
           <div className="mx-auto flex w-full max-w-lg flex-col gap-4 px-5 pb-10">
-            <p className="kicker">Exodus 7–12</p>
+            <div className="flex items-center justify-between gap-3">
+              <p className="kicker">Exodus 7–12</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  className="type-btn"
+                  aria-label="Smaller text"
+                  disabled={typeStep <= TYPE_MIN}
+                  onClick={() => changeType(typeStep - 1)}
+                >
+                  -A
+                </button>
+                <button
+                  type="button"
+                  className="type-btn"
+                  aria-label="Larger text"
+                  disabled={typeStep >= TYPE_MAX}
+                  onClick={() => changeType(typeStep + 1)}
+                >
+                  +A
+                </button>
+              </div>
+            </div>
             <h1 className="text-5xl leading-none text-papyrus">
               <Label>The Ten Plagues</Label>
             </h1>
@@ -97,7 +149,7 @@ export function PlagueApp() {
                 <Label>Read the record</Label>
               </button>
               <button type="button" className="btn-ghost" onClick={() => setMode("help")}>
-                <Label>Help</Label>
+                <Label>Info/Language</Label>
               </button>
               {(total > 0 || save.step > 0) && (
                 <button

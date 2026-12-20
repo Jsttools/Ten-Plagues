@@ -17,7 +17,7 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
 
   return (
     <div className="min-h-dvh">
-      <TopBar title="Help" onBack={onExit} muted={muted} onToggleMute={onToggleMute} />
+      <TopBar title="Info/Language" onBack={onExit} muted={muted} onToggleMute={onToggleMute} />
       <div className="panel">
         <label className="flex flex-col gap-2">
           <span className="kicker">
