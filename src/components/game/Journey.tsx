@@ -14,7 +14,7 @@ import {
   SoresPlay,
   type PlayProps,
 } from "./Interactions";
-import { Frame, Pips, Stars, TopBar } from "./ui";
+import { Frame, Label, Pips, Stars, TopBar } from "./ui";
 
 const PLAYS: Record<number, (props: PlayProps) => ReactElement> = {
   1: BloodPlay,
@@ -105,7 +105,7 @@ export function Journey({
                 setMiss(false);
               }}
             >
-              Let my people go, so that they may serve me.
+              <Label>Let my people go, so that they may serve me.</Label>
             </button>
             <button
               type="button"
@@ -116,7 +116,7 @@ export function Journey({
                 setMiss(true);
               }}
             >
-              Leave the gods of Egypt alone and stay slaves.
+              <Label>Leave the gods of Egypt alone and stay slaves.</Label>
             </button>
             {miss && (
               <p className="text-sm text-crimson">
@@ -125,7 +125,7 @@ export function Journey({
               </p>
             )}
             <button type="button" className="btn" disabled={picked !== "go"} onClick={() => go(1)}>
-              Bring the first plague
+              <Label>Bring the first plague</Label>
             </button>
           </div>
         </>
@@ -176,7 +176,7 @@ export function Journey({
                 else go(plague.id + 1);
               }}
             >
-              {plague.id === 10 ? "Pharaoh lets them leave" : "Next plague"}
+              <Label>{plague.id === 10 ? "Pharaoh lets them leave" : "Next plague"}</Label>
             </button>
           </div>
         </>
@@ -207,16 +207,16 @@ export function Journey({
             </p>
             <div className="flex flex-col gap-2">
               <button type="button" className="btn" onClick={onOrder}>
-                Put the ten in order
+                <Label>Put the ten in order</Label>
               </button>
               <button type="button" className="btn-line" onClick={onMatch}>
-                Match each plague to its effect
+                <Label>Match each plague to its effect</Label>
               </button>
               <button type="button" className="btn-ghost" onClick={onRecord}>
-                Read the record
+                <Label>Read the record</Label>
               </button>
               <button type="button" className="btn-ghost" onClick={() => go(0)}>
-                Walk through again
+                <Label>Walk through again</Label>
               </button>
             </div>
             <p className="text-sm text-muted">{SOURCE}</p>

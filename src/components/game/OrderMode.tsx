@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { PLAGUES, plagueById, shuffle } from "@/game/data";
 import { sfx } from "@/game/audio";
-import { Stars, TopBar } from "./ui";
+import { Label, Stars, TopBar } from "./ui";
 
 type Props = {
   muted: boolean;
@@ -114,7 +114,7 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
         </div>
         {!cleared ? (
           <button type="button" className="btn" disabled={!filled} onClick={check}>
-            Check the order
+            <Label>Check the order</Label>
           </button>
         ) : (
           <>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ART } from "@/game/data";
 import { sfx } from "@/game/audio";
-import { Frame, rate } from "./ui";
+import { Frame, Label, rate } from "./ui";
 
 export type PlayProps = {
   reduced: boolean;
@@ -35,7 +35,7 @@ export function BloodPlay({ reduced, onSolved }: PlayProps) {
       >
         {!struck && (
           <button type="button" className="strike-target" onClick={() => strike(false)}>
-            Strike the Nile
+            <Label>Strike the Nile</Label>
           </button>
         )}
       </Frame>
@@ -48,7 +48,7 @@ export function BloodPlay({ reduced, onSolved }: PlayProps) {
         {!struck ? (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={() => strike(false)}>
-              Strike with the staff
+              <Label>Strike with the staff</Label>
             </button>
             <button
               type="button"
@@ -58,12 +58,12 @@ export function BloodPlay({ reduced, onSolved }: PlayProps) {
                 strike(true);
               }}
             >
-              Hint
+              <Label>Hint</Label>
             </button>
           </div>
         ) : (
           <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         )}
         {!struck && <Note>The Egyptian magicians imitated this sign. Pharaoh’s heart stayed hard.</Note>}
@@ -123,16 +123,16 @@ export function FrogsPlay({ onSolved }: PlayProps) {
             </button>
           ))}
           <button type="button" className="choice" onClick={tapWrong}>
-            Only along the river, not indoors
+            <Label>Only along the river, not indoors</Label>
           </button>
         </div>
         {done ? (
           <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         ) : (
           <button type="button" className="btn-ghost" onClick={hint}>
-            Hint
+            <Label>Hint</Label>
           </button>
         )}
       </div>
@@ -172,15 +172,15 @@ export function GnatsPlay({ reduced, onSolved }: PlayProps) {
         {!struck ? (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={() => strike(false)}>
-              Strike the dust
+              <Label>Strike the dust</Label>
             </button>
             <button type="button" className="btn-ghost" onClick={() => strike(true)}>
-              Hint
+              <Label>Hint</Label>
             </button>
           </div>
         ) : (
           <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         )}
       </div>
@@ -238,7 +238,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
           className={placed.egypt ? "land left good" : "land left"}
           onClick={() => place("egypt")}
         >
-          Egypt
+          <Label>Egypt</Label>
           {placed.egypt ? " — swarms" : ""}
         </button>
         <button
@@ -267,11 +267,11 @@ export function FliesPlay({ onSolved }: PlayProps) {
         </div>
         {done ? (
           <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         ) : (
           <button type="button" className="btn-ghost" onClick={hint}>
-            Hint
+            <Label>Hint</Label>
           </button>
         )}
         <Note>Gadflies — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.</Note>
@@ -323,7 +323,7 @@ export function LivestockPlay({ onSolved }: PlayProps) {
         />
         {done ? (
           <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         ) : (
           <button
@@ -334,7 +334,7 @@ export function LivestockPlay({ onSolved }: PlayProps) {
               setMarks({ egypt: "died", israel: "lived" });
             }}
           >
-            Hint
+            <Label>Hint</Label>
           </button>
         )}
       </div>
@@ -358,10 +358,10 @@ function HerdRow({
       <p className="font-medium">{title}</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={value === "died" ? "chip on" : "chip"} onClick={onDied}>
-          Died in the pestilence
+          <Label>Died in the pestilence</Label>
         </button>
         <button type="button" className={value === "lived" ? "chip on" : "chip"} onClick={onLived}>
-          Not one died
+          <Label>Not one died</Label>
         </button>
       </div>
     </div>
@@ -400,15 +400,15 @@ export function SoresPlay({ reduced, onSolved }: PlayProps) {
         {!thrown ? (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={() => toss(false)}>
-              Throw the ashes
+              <Label>Throw the ashes</Label>
             </button>
             <button type="button" className="btn-ghost" onClick={() => toss(true)}>
-              Hint
+              <Label>Hint</Label>
             </button>
           </div>
         ) : (
           <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         )}
       </div>
@@ -525,16 +525,16 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
         {!running && !fallen && (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={() => setRunning(true)}>
-              The warning is given
+              <Label>The warning is given</Label>
             </button>
             <button type="button" className="btn-ghost" onClick={hint}>
-              Hint
+              <Label>Hint</Label>
             </button>
           </div>
         )}
         {fallen && (
           <button type="button" className="btn" onClick={() => onSolved(stars)}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         )}
       </div>
@@ -630,15 +630,15 @@ export function LocustsPlay({ onSolved }: PlayProps) {
               Hold the east wind
             </button>
             <button type="button" className="btn-line" onClick={gust}>
-              Send a gust
+              <Label>Send a gust</Label>
             </button>
             <button type="button" className="btn-ghost" onClick={hint}>
-              Hint
+              <Label>Hint</Label>
             </button>
           </div>
         ) : (
           <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         )}
       </div>
@@ -707,12 +707,12 @@ export function DarknessPlay({ onSolved }: PlayProps) {
             </button>
           ))}
           <button type="button" className="chip" onClick={() => light("e1", false)}>
-            Egyptian house
+            <Label>Egyptian house</Label>
           </button>
         </div>
         {done ? (
           <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            What it showed
+            <Label>What it showed</Label>
           </button>
         ) : (
           <button
@@ -723,7 +723,7 @@ export function DarknessPlay({ onSolved }: PlayProps) {
               setLit(goshen);
             }}
           >
-            Hint — light Goshen
+            <Label>Hint — light Goshen</Label>
           </button>
         )}
       </div>
@@ -794,28 +794,28 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
           className={dipped ? "zone zone-bowl ready" : "zone zone-bowl"}
           onClick={dip}
         >
-          {dipped ? "" : "Dip hyssop"}
+          {dipped ? "" : <Label>Dip hyssop</Label>}
         </button>
         <button
           type="button"
           className={marks.includes("lintel") ? "zone zone-lintel marked" : "zone zone-lintel"}
           onClick={() => mark("lintel")}
         >
-          Lintel
+          <Label>Lintel</Label>
         </button>
         <button
           type="button"
           className={marks.includes("left") ? "zone zone-left marked" : "zone zone-left"}
           onClick={() => mark("left")}
         >
-          Left post
+          <Label>Left post</Label>
         </button>
         <button
           type="button"
           className={marks.includes("right") ? "zone zone-right marked" : "zone zone-right"}
           onClick={() => mark("right")}
         >
-          Right post
+          <Label>Right post</Label>
         </button>
         {passed && !reduced && <div className="passover-light" />}
       </Frame>
@@ -827,10 +827,10 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
         {!passed ? (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={midnight}>
-              Let midnight come
+              <Label>Let midnight come</Label>
             </button>
             <button type="button" className="btn-ghost" onClick={hint}>
-              Hint
+              <Label>Hint</Label>
             </button>
           </div>
         ) : (
@@ -841,7 +841,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
             </blockquote>
             <p className="text-sm text-muted">Exodus 12:31–32 — Pharaoh’s words that night.</p>
             <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-              What it showed
+              <Label>What it showed</Label>
             </button>
           </>
         )}

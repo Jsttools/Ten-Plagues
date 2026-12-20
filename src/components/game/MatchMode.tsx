@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { PLAGUES, shuffle, type Plague } from "@/game/data";
 import { sfx } from "@/game/audio";
-import { Stars, TopBar } from "./ui";
+import { Label, Stars, TopBar } from "./ui";
 
 type Kind = "effect" | "god";
 
@@ -85,7 +85,9 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
             </div>
             <img src={question.plague.image} alt="" className="max-h-48 w-full rounded-xl object-cover" />
             <h2 className="text-2xl">{question.plague.name}</h2>
-            <p>{kind === "effect" ? "What did this plague do?" : "Which god of Egypt was shown powerless?"}</p>
+            <p>
+              <Label>{kind === "effect" ? "What did this plague do?" : "Which god of Egypt was shown powerless?"}</Label>
+            </p>
             <div className="flex flex-col gap-2">
               {question.options.map((option) => {
                 const good = picked && option === question.answer;
@@ -116,7 +118,7 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
                     setIndex((n) => n + 1);
                   }}
                 >
-                  {index + 1 === questions.length ? "See the score" : "Next"}
+                  <Label>{index + 1 === questions.length ? "See the score" : "Next"}</Label>
                 </button>
               </>
             )}

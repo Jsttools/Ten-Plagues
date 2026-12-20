@@ -1,5 +1,10 @@
 import { ArrowLeft, Star, Volume2, VolumeX } from "lucide-react";
 import type { ReactNode } from "react";
+import { usePhrase } from "@/game/i18n";
+
+export function Label({ children }: { children: string }) {
+  return <>{usePhrase(children)}</>;
+}
 
 export function Stars({ n }: { n: number }) {
   const shown = Math.max(0, Math.min(3, n));
@@ -42,20 +47,23 @@ export function TopBar({
   onToggleMute: () => void;
   trailing?: ReactNode;
 }) {
+  const back = usePhrase("Back");
+  const sound = usePhrase(muted ? "Unmute" : "Mute");
+  const shownTitle = usePhrase(title);
   return (
     <header className="topbar">
-      <button type="button" className="btn-ghost" onClick={onBack} aria-label="Back">
+      <button type="button" className="btn-ghost" onClick={onBack} aria-label={back}>
         <ArrowLeft size={18} aria-hidden />
       </button>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-display text-lg leading-tight text-papyrus">{title}</p>
+        <p className="truncate font-display text-lg leading-tight text-papyrus">{shownTitle}</p>
         {trailing}
       </div>
       <button
         type="button"
         className="btn-ghost"
         onClick={onToggleMute}
-        aria-label={muted ? "Unmute" : "Mute"}
+        aria-label={sound}
         aria-pressed={muted}
       >
         {muted ? <VolumeX size={18} aria-hidden /> : <Volume2 size={18} aria-hidden />}

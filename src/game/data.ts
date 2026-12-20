@@ -165,8 +165,9 @@ export const PLAGUES: Plague[] = [
   },
 ];
 
-export const SOURCE =
-  "Scenes follow Exodus 7–12. How the plagues fell, the sparing of Goshen from the fourth plague on, and the judgment on Egypt’s gods follow explanations published at jw.org, including Learn From the Bible lessons 19–21 and the summary “Egypt’s Gods and the Ten Plagues.” An educational game — not an official publication of Jehovah’s Witnesses.";
+export const SOURCE = "Scenes follow the account in Exodus 7–12.";
+
+export const MORE_INFO = "https://www.jw.org/en/library/books/bible-stories/2/10-plagues/";
 
 export function plagueById(id: number) {
   const found = PLAGUES.find((p) => p.id === id);
