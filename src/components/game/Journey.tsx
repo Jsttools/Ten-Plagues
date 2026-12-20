@@ -1,0 +1,228 @@
+import { useState, type ReactElement } from "react";
+import { ART, PLAGUES, SOURCE, plagueById } from "@/game/data";
+import { sfx } from "@/game/audio";
+import {
+  BloodPlay,
+  DarknessPlay,
+  FliesPlay,
+  FrogsPlay,
+  GnatsPlay,
+  HailPlay,
+  LivestockPlay,
+  LocustsPlay,
+  PassoverPlay,
+  SoresPlay,
+  type PlayProps,
+} from "./Interactions";
+import { Frame, Pips, Stars, TopBar } from "./ui";
+
+const PLAYS: Record<number, (props: PlayProps) => ReactElement> = {
+  1: BloodPlay,
+  2: FrogsPlay,
+  3: GnatsPlay,
+  4: FliesPlay,
+  5: LivestockPlay,
+  6: SoresPlay,
+  7: HailPlay,
+  8: LocustsPlay,
+  9: DarknessPlay,
+  10: PassoverPlay,
+};
+
+type Props = {
+  start: number;
+  muted: boolean;
+  reduced: boolean;
+  stars: Record<string, number>;
+  onToggleMute: () => void;
+  onStar: (id: number, stars: 1 | 2 | 3) => void;
+  onStep: (step: number, finished: boolean) => void;
+  onExit: () => void;
+  onOrder: () => void;
+  onMatch: () => void;
+  onRecord: () => void;
+};
+
+export function Journey({
+  start,
+  muted,
+  reduced,
+  stars,
+  onToggleMute,
+  onStar,
+  onStep,
+  onExit,
+  onOrder,
+  onMatch,
+  onRecord,
+}: Props) {
+  const [step, setStep] = useState(start);
+  const [phase, setPhase] = useState<"play" | "lesson">("play");
+  const [earned, setEarned] = useState<1 | 2 | 3>(3);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [miss, setMiss] = useState(false);
+
+  function go(next: number, finished = false) {
+    setStep(next);
+    setPhase("play");
+    setPicked(null);
+    setMiss(false);
+    onStep(next, finished);
+  }
+
+  const plague = step >= 1 && step <= 10 ? plagueById(step) : null;
+  const Play = plague ? PLAYS[plague.id] : null;
+  const title = step === 0 ? "Before the plagues" : step === 11 ? "Let my people go" : (plague?.short ?? "");
+
+  return (
+    <div className="min-h-dvh">
+      <TopBar
+        title={title}
+        onBack={onExit}
+        muted={muted}
+        onToggleMute={onToggleMute}
+        trailing={step >= 1 && step <= 10 ? <Pips current={step} done={step - 1} /> : null}
+      />
+
+      {step === 0 && (
+        <>
+          <Frame src={ART.nile} alt="The Nile at dawn, before the plagues" />
+          <div className="panel">
+            <p className="kicker">Exodus 5–7</p>
+            <h1 className="text-3xl text-papyrus">“Let my people go.”</h1>
+            <p>
+              The Israelites were slaves in Egypt. Jehovah sent Moses and Aaron to Pharaoh with one message:
+              let Israel go, so that they could serve him in the wilderness. Pharaoh said he did not know
+              Jehovah, and he would not let them go. He made the work harder.
+            </p>
+            <p>What did Jehovah tell Pharaoh to do?</p>
+            <button
+              type="button"
+              className={picked === "go" ? "choice good" : "choice"}
+              onClick={() => {
+                sfx.ok();
+                setPicked("go");
+                setMiss(false);
+              }}
+            >
+              Let my people go, so that they may serve me.
+            </button>
+            <button
+              type="button"
+              className="choice"
+              onClick={() => {
+                sfx.no();
+                setPicked("no");
+                setMiss(true);
+              }}
+            >
+              Leave the gods of Egypt alone and stay slaves.
+            </button>
+            {miss && (
+              <p className="text-sm text-crimson">
+                That is Pharaoh’s stubbornness, not Jehovah’s command. The message was release — so Israel could
+                worship.
+              </p>
+            )}
+            <button type="button" className="btn" disabled={picked !== "go"} onClick={() => go(1)}>
+              Bring the first plague
+            </button>
+          </div>
+        </>
+      )}
+
+      {plague && Play && phase === "play" && (
+        <Play
+          reduced={reduced}
+          onSolved={(value) => {
+            setEarned(value);
+            onStar(plague.id, value);
+            setPhase("lesson");
+          }}
+        />
+      )}
+
+      {plague && phase === "lesson" && (
+        <>
+          <Frame src={plague.image} alt="" />
+          <div className="panel">
+            <div className="lesson">
+              <div className="flex items-center justify-between gap-3">
+                <p className="kicker">
+                  Plague {plague.id} · {plague.scripture}
+                </p>
+                <Stars n={Math.max(earned, stars[`j${plague.id}`] ?? 0)} />
+              </div>
+              <h2 className="text-2xl">{plague.name}</h2>
+              <p>{plague.lesson}</p>
+              <p>
+                <span className="text-gold">What happened. </span>
+                {plague.effect}
+              </p>
+              <p>
+                <span className="text-gold">Who was touched. </span>
+                {plague.affected}
+              </p>
+              <p>
+                <span className="text-gold">Egypt’s gods. </span>
+                {plague.god}. {plague.godNote}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                if (plague.id === 10) go(11, true);
+                else go(plague.id + 1);
+              }}
+            >
+              {plague.id === 10 ? "Pharaoh lets them leave" : "Next plague"}
+            </button>
+          </div>
+        </>
+      )}
+
+      {step === 11 && (
+        <>
+          <Frame src={ART.exodus} alt="Israel leaving Egypt by night under a full moon" />
+          <div className="panel">
+            <p className="kicker">Exodus 12</p>
+            <h1 className="text-4xl">They went out that night.</h1>
+            <p>
+              After the tenth plague Pharaoh told Moses and Aaron to take the people, the flocks, and the herds,
+              and go. Israel left under a full moon, arranged by family and tribe — about 600,000 men, besides
+              women and children, and a great mixed crowd who went to worship Jehovah too.
+            </p>
+            <blockquote className="text-2xl leading-snug text-gold-2">
+              “For this very reason I have let you remain: to show my power and to have my name declared in all
+              the earth.”
+            </blockquote>
+            <p className="text-sm text-muted">Exodus 9:16; Romans 9:17</p>
+            <p>
+              Journey stars:{" "}
+              <span className="tabular-nums text-gold">
+                {PLAGUES.reduce((sum, p) => sum + (stars[`j${p.id}`] ?? 0), 0)}
+              </span>{" "}
+              / 30
+            </p>
+            <div className="flex flex-col gap-2">
+              <button type="button" className="btn" onClick={onOrder}>
+                Put the ten in order
+              </button>
+              <button type="button" className="btn-line" onClick={onMatch}>
+                Match each plague to its effect
+              </button>
+              <button type="button" className="btn-ghost" onClick={onRecord}>
+                Read the record
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => go(0)}>
+                Walk through again
+              </button>
+            </div>
+            <p className="text-sm text-muted">{SOURCE}</p>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
