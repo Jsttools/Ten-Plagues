@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { SOURCE } from "@/game/data";
+import { ART, SOURCE } from "@/game/data";
 import { setMuted, unlockAudio } from "@/game/audio";
 import { EMPTY, journeyStars, loadSave, persist, withStar, type Save } from "@/game/save";
 import { Journey } from "./Journey";
@@ -29,6 +29,7 @@ export function PlagueApp() {
   const reduced = useReducedMotion();
 
   useEffect(() => {
+    document.documentElement.style.setProperty("--title-art", `url("${ART.nile}")`);
     const loaded = loadSave();
     setSave(loaded);
     setMuted(loaded.muted);

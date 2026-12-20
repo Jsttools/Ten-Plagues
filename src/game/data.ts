@@ -1,16 +1,21 @@
+function asset(path: string) {
+  const base = import.meta.env.BASE_URL || "/";
+  return `${base}${path.replace(/^\//, "")}`;
+}
+
 export const ART = {
-  nile: "/art/nile.jpg",
-  blood: "/art/blood.jpg",
-  frogs: "/art/frogs.jpg",
-  gnats: "/art/gnats.jpg",
-  flies: "/art/flies.jpg",
-  livestock: "/art/livestock.jpg",
-  boils: "/art/boils.jpg",
-  hail: "/art/hail.jpg",
-  locusts: "/art/locusts.jpg",
-  darkness: "/art/darkness.jpg",
-  door: "/art/door.jpg",
-  exodus: "/art/exodus.jpg",
+  nile: asset("art/nile.jpg"),
+  blood: asset("art/blood.jpg"),
+  frogs: asset("art/frogs.jpg"),
+  gnats: asset("art/gnats.jpg"),
+  flies: asset("art/flies.jpg"),
+  livestock: asset("art/livestock.jpg"),
+  boils: asset("art/boils.jpg"),
+  hail: asset("art/hail.jpg"),
+  locusts: asset("art/locusts.jpg"),
+  darkness: asset("art/darkness.jpg"),
+  door: asset("art/door.jpg"),
+  exodus: asset("art/exodus.jpg"),
 } as const;
 
 export type Plague = {

@@ -58,7 +58,7 @@
 .title-hero {
   background:
     linear-gradient(180deg, rgba(22, 18, 14, 0.15) 0%, rgba(22, 18, 14, 0.72) 48%, #16120e 100%),
-    url("/art/nile.jpg") center 30% / cover no-repeat;
+    var(--title-art, url("/art/nile.jpg")) center 30% / cover no-repeat;
 }
 
 .topbar {
