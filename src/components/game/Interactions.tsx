@@ -430,6 +430,7 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
   const [safe, setSafe] = useState<string[]>([]);
   const [fallen, setFallen] = useState(false);
   const [hinted, setHinted] = useState(false);
+  const [nudge, setNudge] = useState(false);
   const leftRef = useRef(12);
 
   useEffect(() => {
@@ -466,7 +467,12 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
   }, [safe, running, fallen]);
 
   function shelter(id: string) {
-    if (!running || fallen || safe.includes(id)) return;
+    if (fallen || safe.includes(id)) return;
+    if (!running) {
+      setNudge(true);
+      sfx.no();
+      return;
+    }
     sfx.ok();
     setSafe((s) => [...s, id]);
   }
@@ -515,13 +521,19 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
               type="button"
               className={safe.includes(item.id) ? "chip on" : "chip"}
               onClick={() => shelter(item.id)}
-              disabled={!running || fallen}
+              disabled={fallen}
             >
               {safe.includes(item.id) ? `${item.label} — inside` : item.label}
             </button>
           ))}
         </div>
-        <p className="text-sm text-muted">Already inside: one household that feared Jehovah’s word. Goshen needs no shelter — the hail will not fall there.</p>
+        {nudge && !running && (
+          <p className="text-sm text-gold">Give the warning first. Then bring each one under shelter.</p>
+        )}
+        <p className="text-sm text-muted">
+          Already inside: one household that feared Jehovah’s word. Goshen needs no shelter — the hail will not
+          fall there.
+        </p>
         {!running && !fallen && (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={() => setRunning(true)}>

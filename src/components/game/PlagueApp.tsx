@@ -88,31 +88,34 @@ export function PlagueApp() {
   return (
     <>
       {mode === "title" && (
-        <main className="title-hero flex min-h-dvh flex-col justify-end">
-          <div className="mx-auto flex w-full max-w-lg flex-col gap-4 px-5 pb-10">
-            <div className="flex items-center justify-between gap-3">
-              <p className="kicker">Exodus 7–12</p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  className="type-btn"
-                  aria-label="Smaller text"
-                  disabled={typeStep <= TYPE_MIN}
-                  onClick={() => changeType(typeStep - 1)}
-                >
-                  -A
-                </button>
-                <button
-                  type="button"
-                  className="type-btn"
-                  aria-label="Larger text"
-                  disabled={typeStep >= TYPE_MAX}
-                  onClick={() => changeType(typeStep + 1)}
-                >
-                  +A
-                </button>
-              </div>
+        <main className="title-hero title-screen">
+          <div className="title-tools">
+            <button type="button" className="btn-ghost title-info" onClick={() => setMode("help")}>
+              <Label>Info/Language</Label>
+            </button>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                className="type-btn"
+                aria-label="Smaller text"
+                disabled={typeStep <= TYPE_MIN}
+                onClick={() => changeType(typeStep - 1)}
+              >
+                -A
+              </button>
+              <button
+                type="button"
+                className="type-btn"
+                aria-label="Larger text"
+                disabled={typeStep >= TYPE_MAX}
+                onClick={() => changeType(typeStep + 1)}
+              >
+                +A
+              </button>
             </div>
+          </div>
+          <div className="title-copy">
+            <p className="kicker">Exodus 7–12</p>
             <h1 className="text-5xl leading-none text-papyrus">
               <Label>The Ten Plagues</Label>
             </h1>
@@ -147,9 +150,6 @@ export function PlagueApp() {
               </button>
               <button type="button" className="btn-ghost" onClick={() => setMode("record")}>
                 <Label>Read the record</Label>
-              </button>
-              <button type="button" className="btn-ghost" onClick={() => setMode("help")}>
-                <Label>Info/Language</Label>
               </button>
               {(total > 0 || save.step > 0) && (
                 <button
