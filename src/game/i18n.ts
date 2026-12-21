@@ -1,4 +1,5 @@
 import { ES } from "@/game/es";
+import { FR } from "@/game/fr";
 import { useEffect, useState } from "react";
 
 export const LANGUAGES: ReadonlyArray<readonly [string, string]> = [
@@ -56,12 +57,13 @@ export function useLanguage() {
   return lang;
 }
 
-/** Sends one app label to Google Translate. Spanish uses the curated map instead. */
+/** Sends one app label to Google Translate. Spanish and French use the curated map instead. */
 export async function translateLine(text: string, lang = currentLanguage()) {
   if (!text || lang === "en") return text;
-  if (lang === "es") {
+  if (lang === "es" || lang === "fr") {
+    const map = lang === "fr" ? FR : ES;
     const clean = text.replace(/\s+/g, " ").trim();
-    return ES[text] ?? ES[clean] ?? text;
+    return map[text] ?? map[clean] ?? text;
   }
   const key = `${lang}\n${text}`;
   const known = memory.get(key);
