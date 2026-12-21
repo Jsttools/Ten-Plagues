@@ -12,7 +12,16 @@ function Boot() {
     if (!import.meta.env.PROD) return;
     if (!("serviceWorker" in navigator)) return;
     const base = import.meta.env.BASE_URL || "/";
-    void navigator.serviceWorker.register(`${base}sw.js`, { scope: base, updateViaCache: "none" }).catch(() => {});
+    void navigator.serviceWorker.register(`${base}sw.js`, { scope: base, updateViaCache: "none" }).then(() => {
+      const installed =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+      if (!installed) return;
+      navigator.serviceWorker.ready.then((reg) => {
+        reg.active?.postMessage({ type: "pwa" });
+      });
+    }).catch(() => {});
   }, []);
 
   useEffect(() => {
