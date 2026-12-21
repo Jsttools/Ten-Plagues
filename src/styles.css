@@ -146,6 +146,24 @@
   padding: 1rem 1.1rem 1.5rem;
 }
 
+.next-step {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding: 0.7rem 0 0.2rem;
+  background: linear-gradient(180deg, transparent, var(--color-ink) 32%);
+}
+
+.zone.next {
+  border-style: solid;
+  border-color: var(--color-gold-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+
 .btn,
 .btn-ghost,
 .btn-line,

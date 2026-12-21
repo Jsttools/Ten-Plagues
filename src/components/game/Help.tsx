@@ -1,6 +1,7 @@
 import { getMoreInfo } from "@/game/locale";
 import { LANGUAGES, chooseLanguage, useLanguage } from "@/game/i18n";
 import { toggleA11y, useA11y, type A11y } from "@/game/a11y";
+import { useEffect, useState } from "react";
 import { Label, TopBar } from "./ui";
 
 type Props = {
@@ -63,6 +64,8 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
           setting="read"
         />
 
+        <InstallBlock />
+
         <h2 className="text-2xl">
           <Label>How to play</Label>
         </h2>
@@ -92,6 +95,75 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
     </div>
   );
 }
+
+function InstallBlock() {
+  const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [installed, setInstalled] = useState(false);
+  const [ios, setIos] = useState(false);
+
+  useEffect(() => {
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+    setInstalled(standalone);
+    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
+    const onPrompt = (event: Event) => {
+      event.preventDefault();
+      setPrompt(event as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setInstalled(true);
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  async function install() {
+    if (!prompt) return;
+    await prompt.prompt();
+    const choice = await prompt.userChoice;
+    if (choice.outcome === "accepted") setInstalled(true);
+    setPrompt(null);
+  }
+
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="text-2xl">
+        <Label>Install for full screen</Label>
+      </h2>
+      <p>
+        <Label>Add this page to your home screen to open it full screen, with no browser bar.</Label>
+      </p>
+      {installed ? (
+        <p className="text-sm text-gold">
+          <Label>Installed — it opens full screen from your home screen.</Label>
+        </p>
+      ) : (
+        <>
+          {prompt ? (
+            <button type="button" className="btn" onClick={() => void install()}>
+              <Label>Install</Label>
+            </button>
+          ) : null}
+          <p className="text-sm text-muted">
+            <Label>
+              {ios
+                ? "On iPhone, tap Share, then Add to Home Screen."
+                : "On Android, tap Install, or open the menu and choose Add to Home Screen."}
+            </Label>
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
 
 function A11yRow({
   label,

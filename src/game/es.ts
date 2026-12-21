@@ -330,6 +330,28 @@ export const ES: Record<string, string> = {
     "Moja el hisopo. Marca el dintel y los dos postes con la sangre de un cordero o cabrito macho de un año. Luego deja que llegue la medianoche.",
   "The hyssop is wet. Mark the lintel and both doorposts — not the door only, not one post.":
     "El hisopo está mojado. Marca el dintel y los dos postes — no solo la puerta, no un solo poste.",
+  "The hyssop is wet. Mark the lintel first — then both doorposts.":
+    "El hisopo está mojado. Marca primero el dintel — luego los dos postes.",
+  "Still needed: Lintel.": "Todavía falta: el dintel.",
+  "Still needed: Left post.": "Todavía falta: el poste izquierdo.",
+  "Still needed: Right post.": "Todavía falta: el poste derecho.",
+  "Still needed: Left post, Right post.": "Todavía faltan: el poste izquierdo y el poste derecho.",
+  "Still needed: Lintel, Left post.": "Todavía faltan: el dintel y el poste izquierdo.",
+  "Still needed: Lintel, Right post.": "Todavía faltan: el dintel y el poste derecho.",
+  "Still needed: Lintel, Left post, Right post.": "Todavía faltan: el dintel, el poste izquierdo y el poste derecho.",
+  "All three are marked. Let midnight come.": "Las tres marcas están. Que llegue la medianoche.",
+  "Still needed:": "Todavía falta:",
+  Mark: "Marca",
+  "Install for full screen": "Instala para pantalla completa",
+  "Add this page to your home screen to open it full screen, with no browser bar.":
+    "Añade esta página a la pantalla de inicio para abrirla a pantalla completa, sin la barra del navegador.",
+  Install: "Instalar",
+  "Installed — it opens full screen from your home screen.":
+    "Instalado — se abre a pantalla completa desde la pantalla de inicio.",
+  "On iPhone, tap Share, then Add to Home Screen.":
+    "En iPhone, toca Compartir y luego Añadir a la pantalla de inicio.",
+  "On Android, tap Install, or open the menu and choose Add to Home Screen.":
+    "En Android, toca Instalar, o abre el menú y elige Añadir a la pantalla de inicio.",
   "Dip the bunch of hyssop in the bowl first.":
     "Moja primero el manojo de hisopo en el cuenco.",
   "Bowl, lintel, left post, right post. That is the sign Jehovah gave.":

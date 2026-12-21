@@ -251,6 +251,16 @@ export function Journey({
               </span>{" "}
               / 30
             </p>
+            <ol className="flex flex-col gap-1">
+              {plagues.map((item) => (
+                <li key={item.id} className="flex items-center justify-between gap-3 text-sm">
+                  <span>
+                    {item.id}. {item.short}
+                  </span>
+                  <Stars n={stars[`j${item.id}`] ?? 0} />
+                </li>
+              ))}
+            </ol>
             <div className="flex flex-col gap-2">
               <button type="button" className="btn" onClick={onOrder}>
                 <Label>Put the ten in order</Label>

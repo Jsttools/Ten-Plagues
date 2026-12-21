@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ART } from "@/game/data";
 import { sfx } from "@/game/audio";
 import { Frame, Label, rate } from "./ui";
@@ -11,6 +11,10 @@ export type PlayProps = {
 
 function Note({ children }: { children: string }) {
   return <p className="text-sm text-muted">{usePhrase(children)}</p>;
+}
+
+function NextStep({ children }: { children: ReactNode }) {
+  return <div className="next-step">{children}</div>;
 }
 
 function Line({ children }: { children: string }) {
@@ -52,28 +56,30 @@ export function BloodPlay({ reduced, onSolved }: PlayProps) {
               : "In the morning Pharaoh is at the Nile. Tap the water — Aaron strikes it with his staff."}
           </Line>
         </p>
-        {!struck ? (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={() => strike(false)}>
-              <Label>Strike with the staff</Label>
-            </button>
-            <button
-              type="button"
-              className="btn-ghost"
-              onClick={() => {
-                setMisses(1);
-                strike(true);
-              }}
-            >
-              <Label>Hint</Label>
-            </button>
-          </div>
-        ) : (
-          <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        )}
         {!struck && <Note>The Egyptian magicians imitated this sign. Pharaoh’s heart stayed hard.</Note>}
+        <NextStep>
+          {!struck ? (
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn" onClick={() => strike(false)}>
+                <Label>Strike with the staff</Label>
+              </button>
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => {
+                  setMisses(1);
+                  strike(true);
+                }}
+              >
+                <Label>Hint</Label>
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
+              <Label>What it showed</Label>
+            </button>
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -137,15 +143,17 @@ export function FrogsPlay({ onSolved }: PlayProps) {
             <Label>Only along the river, not indoors</Label>
           </button>
         </div>
-        {done ? (
-          <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        ) : (
-          <button type="button" className="btn-ghost" onClick={hint}>
-            <Label>Hint</Label>
-          </button>
-        )}
+        <NextStep>
+          {done ? (
+            <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
+              <Label>What it showed</Label>
+            </button>
+          ) : (
+            <button type="button" className="btn-ghost" onClick={hint}>
+              <Label>Hint</Label>
+            </button>
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -182,20 +190,22 @@ export function GnatsPlay({ reduced, onSolved }: PlayProps) {
               : "Aaron is to strike the dust of the ground. The magicians of Egypt will not be able to copy what happens."}
           </Line>
         </p>
-        {!struck ? (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={() => strike(false)}>
-              <Label>Strike the dust</Label>
+        <NextStep>
+          {!struck ? (
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn" onClick={() => strike(false)}>
+                <Label>Strike the dust</Label>
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => strike(true)}>
+                <Label>Hint</Label>
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
+              <Label>What it showed</Label>
             </button>
-            <button type="button" className="btn-ghost" onClick={() => strike(true)}>
-              <Label>Hint</Label>
-            </button>
-          </div>
-        ) : (
-          <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        )}
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -286,16 +296,18 @@ export function FliesPlay({ onSolved }: PlayProps) {
             </button>
           ))}
         </div>
-        {done ? (
-          <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        ) : (
-          <button type="button" className="btn-ghost" onClick={hint}>
-            <Label>Hint</Label>
-          </button>
-        )}
         <Note>Tábanos — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.</Note>
+        <NextStep>
+          {done ? (
+            <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
+              <Label>What it showed</Label>
+            </button>
+          ) : (
+            <button type="button" className="btn-ghost" onClick={hint}>
+              <Label>Hint</Label>
+            </button>
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -344,22 +356,24 @@ export function LivestockPlay({ onSolved }: PlayProps) {
           onDied={() => mark("israel", "died")}
           onLived={() => mark("israel", "lived")}
         />
-        {done ? (
-          <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn-ghost"
-            onClick={() => {
-              setHinted(true);
-              setMarks({ egypt: "died", israel: "lived" });
-            }}
-          >
-            <Label>Hint</Label>
-          </button>
-        )}
+        <NextStep>
+          {done ? (
+            <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
+              <Label>What it showed</Label>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => {
+                setHinted(true);
+                setMarks({ egypt: "died", israel: "lived" });
+              }}
+            >
+              <Label>Hint</Label>
+            </button>
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -424,20 +438,22 @@ export function SoresPlay({ reduced, onSolved }: PlayProps) {
               : "Take soot from a kiln and throw it toward the sky, in Pharaoh’s sight."}
           </Line>
         </p>
-        {!thrown ? (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={() => toss(false)}>
-              <Label>Throw the ashes</Label>
+        <NextStep>
+          {!thrown ? (
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn" onClick={() => toss(false)}>
+                <Label>Throw the ashes</Label>
+              </button>
+              <button type="button" className="btn-ghost" onClick={() => toss(true)}>
+                <Label>Hint</Label>
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
+              <Label>What it showed</Label>
             </button>
-            <button type="button" className="btn-ghost" onClick={() => toss(true)}>
-              <Label>Hint</Label>
-            </button>
-          </div>
-        ) : (
-          <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        )}
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -584,28 +600,30 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
           </p>
         )}
         <Note>Already inside: one household that feared Jehovah’s word. Goshen needs no shelter — the hail will not fall there.</Note>
-        {!running && !fallen && (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={() => setRunning(true)}>
-              <Label>The warning is given</Label>
-            </button>
-            <button type="button" className="btn-ghost" onClick={hint}>
-              <Label>Hint</Label>
-            </button>
-          </div>
-        )}
-        {fallen && (
-          <div className="flex flex-col gap-2">
-            {saved < 5 && (
-              <button type="button" className="btn-line" onClick={retry}>
-                <Label>Try the warning again</Label>
+        <NextStep>
+          {!running && !fallen && (
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn" onClick={() => setRunning(true)}>
+                <Label>The warning is given</Label>
               </button>
-            )}
-            <button type="button" className="btn" onClick={() => onSolved(stars)}>
-              <Label>What it showed</Label>
-            </button>
-          </div>
-        )}
+              <button type="button" className="btn-ghost" onClick={hint}>
+                <Label>Hint</Label>
+              </button>
+            </div>
+          )}
+          {fallen && (
+            <div className="flex flex-col gap-2">
+              {saved < 5 && (
+                <button type="button" className="btn-line" onClick={retry}>
+                  <Label>Try the warning again</Label>
+                </button>
+              )}
+              <button type="button" className="btn" onClick={() => onSolved(stars)}>
+                <Label>What it showed</Label>
+              </button>
+            </div>
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -674,44 +692,46 @@ export function LocustsPlay({ onSolved }: PlayProps) {
         <div className="meter" aria-valuenow={Math.round(fill * 100)} aria-valuemin={0} aria-valuemax={100} role="meter">
           <span style={{ width: `${fill * 100}%` }} />
         </div>
-        {!done ? (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={gust}>
-              <Label>Send a gust</Label>
-            </button>
-            <button
-              type="button"
-              className="btn-line"
-              onPointerDown={() => {
-                holding.current = true;
-              }}
-              onPointerUp={() => {
-                holding.current = false;
-              }}
-              onPointerLeave={() => {
-                holding.current = false;
-              }}
-              onKeyDown={(e) => {
-                if (e.key === " " || e.key === "Enter") {
-                  e.preventDefault();
+        <NextStep>
+          {!done ? (
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className="btn" onClick={gust}>
+                <Label>Send a gust</Label>
+              </button>
+              <button
+                type="button"
+                className="btn-line"
+                onPointerDown={() => {
                   holding.current = true;
-                }
-              }}
-              onKeyUp={(e) => {
-                if (e.key === " " || e.key === "Enter") holding.current = false;
-              }}
-            >
-              <Label>Hold the east wind</Label>
+                }}
+                onPointerUp={() => {
+                  holding.current = false;
+                }}
+                onPointerLeave={() => {
+                  holding.current = false;
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === " " || e.key === "Enter") {
+                    e.preventDefault();
+                    holding.current = true;
+                  }
+                }}
+                onKeyUp={(e) => {
+                  if (e.key === " " || e.key === "Enter") holding.current = false;
+                }}
+              >
+                <Label>Hold the east wind</Label>
+              </button>
+              <button type="button" className="btn-ghost" onClick={hint}>
+                <Label>Hint</Label>
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
+              <Label>What it showed</Label>
             </button>
-            <button type="button" className="btn-ghost" onClick={hint}>
-              <Label>Hint</Label>
-            </button>
-          </div>
-        ) : (
-          <button type="button" className="btn" onClick={() => onSolved(rate(0, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        )}
+          )}
+        </NextStep>
       </div>
     </>
   );
@@ -783,28 +803,35 @@ export function DarknessPlay({ onSolved }: PlayProps) {
             <Label>Egyptian house</Label>
           </button>
         </div>
-        {done ? (
-          <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-            <Label>What it showed</Label>
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="btn-ghost"
-            onClick={() => {
-              setHinted(true);
-              setLit(goshen);
-            }}
-          >
-            <Label>Hint — light Goshen</Label>
-          </button>
-        )}
+        <NextStep>
+          {done ? (
+            <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
+              <Label>What it showed</Label>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => {
+                setHinted(true);
+                setLit(goshen);
+              }}
+            >
+              <Label>Hint — light Goshen</Label>
+            </button>
+          )}
+        </NextStep>
       </div>
     </>
   );
 }
 
 const MARKS = ["lintel", "left", "right"] as const;
+const MARK_LABEL: Record<(typeof MARKS)[number], string> = {
+  lintel: "Lintel",
+  left: "Left post",
+  right: "Right post",
+};
 
 export function PassoverPlay({ reduced, onSolved }: PlayProps) {
   const [dipped, setDipped] = useState(false);
@@ -816,12 +843,13 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
     "Dip the hyssop. Mark the lintel and both doorposts with the blood of a one-year-old male sheep or goat. Then let midnight come.",
   );
   const ready = dipped && MARKS.every((m) => marks.includes(m));
+  const next = MARKS.find((m) => !marks.includes(m));
 
   function dip() {
     if (dipped) return;
     sfx.ok();
     setDipped(true);
-    setNote("The hyssop is wet. Mark the lintel and both doorposts — not the door only, not one post.");
+    setNote("The hyssop is wet. Mark the lintel first — then both doorposts.");
   }
 
   function mark(id: (typeof MARKS)[number]) {
@@ -833,18 +861,14 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
     }
     if (marks.includes(id)) return;
     sfx.ok();
-    setMarks((m) => [...m, id]);
+    const nextMarks = [...marks, id];
+    setMarks(nextMarks);
+    const left = MARKS.filter((m) => !nextMarks.includes(m));
+    setNote(left.length ? `Still needed: ${left.map((m) => MARK_LABEL[m]).join(", ")}.` : "All three are marked. Let midnight come.");
   }
 
   function midnight() {
-    if (!ready) {
-      sfx.no();
-      setMisses((n) => n + 1);
-      setNote(
-        "Not yet. The blood has to be on both doorposts and the lintel. An unmarked house is not passed over.",
-      );
-      return;
-    }
+    if (!ready) return;
     sfx.night();
     setPassed(true);
     setNote(
@@ -859,6 +883,12 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
     setNote("Bowl, lintel, left post, right post. That is the sign Jehovah gave.");
   }
 
+  function zoneClass(id: (typeof MARKS)[number], base: string) {
+    if (marks.includes(id)) return `${base} marked`;
+    if (dipped && next === id) return `${base} next`;
+    return base;
+  }
+
   return (
     <>
       <Frame src={ART.door} alt="An Israelite doorway at night, bowl and hyssop ready, full moon above" door>
@@ -871,21 +901,21 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
         </button>
         <button
           type="button"
-          className={marks.includes("lintel") ? "zone zone-lintel marked" : "zone zone-lintel"}
+          className={zoneClass("lintel", "zone zone-lintel")}
           onClick={() => mark("lintel")}
         >
           <Label>Lintel</Label>
         </button>
         <button
           type="button"
-          className={marks.includes("left") ? "zone zone-left marked" : "zone zone-left"}
+          className={zoneClass("left", "zone zone-left")}
           onClick={() => mark("left")}
         >
           <Label>Left post</Label>
         </button>
         <button
           type="button"
-          className={marks.includes("right") ? "zone zone-right marked" : "zone zone-right"}
+          className={zoneClass("right", "zone zone-right")}
           onClick={() => mark("right")}
         >
           <Label>Right post</Label>
@@ -896,31 +926,45 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
         <p>
           <Line>{note}</Line>
         </p>
-        <Note>They were to roast it, eat it with unleavened bread, dressed, sandals on, staff in hand — ready to leave.</Note>
-        {!passed ? (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" onClick={midnight}>
-              <Label>Let midnight come</Label>
-            </button>
-            <button type="button" className="btn-ghost" onClick={hint}>
-              <Label>Hint</Label>
-            </button>
-          </div>
-        ) : (
-          <>
-            <blockquote className="font-display text-xl leading-snug text-gold-2">
-              <Line>
-                “Get up, get out from among my people, you and the rest of the Israelites, and go, serve Jehovah. Take your flocks and your herds, and go.”
-              </Line>
-            </blockquote>
-            <p className="text-sm text-muted">
-              <Line>Exodus 12:31–32 — Pharaoh’s words that night.</Line>
-            </p>
-            <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
-              <Label>What it showed</Label>
-            </button>
-          </>
+        {dipped && !passed && next && (
+          <p className="text-sm text-gold">
+            <Label>Still needed:</Label> <Label>{MARK_LABEL[next]}</Label>
+          </p>
         )}
+        <Note>They were to roast it, eat it with unleavened bread, dressed, sandals on, staff in hand — ready to leave.</Note>
+        <NextStep>
+          {!passed ? (
+            <div className="flex flex-col gap-2">
+              {dipped && next && (
+                <button type="button" className="btn-line" onClick={() => mark(next)}>
+                  <Label>Mark</Label> <Label>{MARK_LABEL[next]}</Label>
+                </button>
+              )}
+              {ready && (
+                <button type="button" className="btn" onClick={midnight}>
+                  <Label>Let midnight come</Label>
+                </button>
+              )}
+              <button type="button" className="btn-ghost" onClick={hint}>
+                <Label>Hint</Label>
+              </button>
+            </div>
+          ) : (
+            <>
+              <blockquote className="font-display text-xl leading-snug text-gold-2">
+                <Line>
+                  “Get up, get out from among my people, you and the rest of the Israelites, and go, serve Jehovah. Take your flocks and your herds, and go.”
+                </Line>
+              </blockquote>
+              <p className="text-sm text-muted">
+                <Line>Exodus 12:31–32 — Pharaoh’s words that night.</Line>
+              </p>
+              <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
+                <Label>What it showed</Label>
+              </button>
+            </>
+          )}
+        </NextStep>
       </div>
     </>
   );
