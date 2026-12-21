@@ -166,8 +166,8 @@ export const ES: Record<string, string> = {
   "Read the record": "Lee el relato",
   "Start the record over": "Empieza el relato de nuevo",
   "Yes, erase this device’s progress": "Sí, borra el progreso de este dispositivo",
-  "Walk Egypt from the Nile to Passover night. Learn the order, who was spared, and why the blood had to be on the door.":
-    "Recorre Egipto desde el Nilo hasta la noche de la Pascua. Aprende el orden, quién fue librado y por qué la sangre tenía que estar en el marco de la puerta.",
+  "Journey through Egypt from the Nile to the night of Passover. Follow the order of the plagues, see who was spared, and learn why & what was done on Passover night.":
+    "Recorre Egipto desde el Nilo hasta la noche de la Pascua. Sigue el orden de las plagas, mira quién fue librado y aprende por qué y qué se hizo en la noche de la Pascua.",
   "Before the plagues": "Antes de las plagas",
   "Let my people go": "Deja salir a mi pueblo",
   "“Let my people go.”": "“Deja salir a mi pueblo.”",

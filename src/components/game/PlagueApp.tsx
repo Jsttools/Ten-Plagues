@@ -123,7 +123,7 @@ export function PlagueApp() {
             </h1>
             <p className="max-w-sm text-lg text-papyrus">
               <Label>
-                Walk Egypt from the Nile to Passover night. Learn the order, who was spared, and why the blood had to be on the door.
+                Journey through Egypt from the Nile to the night of Passover. Follow the order of the plagues, see who was spared, and learn why & what was done on Passover night.
               </Label>
             </p>
             <div className="flex flex-wrap items-center gap-3 text-sm text-gold-2">
