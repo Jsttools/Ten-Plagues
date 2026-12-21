@@ -104,16 +104,25 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
           ))}
         </ol>
         {wrong.length > 0 && !cleared && (
-          <p className="text-sm text-crimson">
-            {wrong.length === 1 ? (
-              <Label>One place is off.</Label>
-            ) : (
-              <>
-                {wrong.length} <Label>places are off.</Label>
-              </>
-            )}{" "}
-            <Label>Tap a filled slot to take it back.</Label>
-          </p>
+          <div className="text-sm text-crimson">
+            <p>
+              {wrong.length === 1 ? (
+                <Label>One place is off.</Label>
+              ) : (
+                <>
+                  {wrong.length} <Label>places are off.</Label>
+                </>
+              )}{" "}
+              <Label>Tap a filled slot to take it back.</Label>
+            </p>
+            <ul className="mt-2 flex flex-col gap-1">
+              {wrong.map((index) => (
+                <li key={index}>
+                  <Label>Place</Label> {index + 1} <Label>should be</Label> {plagueById(index + 1).short}.
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
         <div className="flex flex-wrap gap-2">
           {bank?.map((id) => (

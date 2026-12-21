@@ -48,6 +48,7 @@ export function PlagueApp() {
   useLanguage();
   const [save, setSave] = useState<Save>(EMPTY);
   const [mode, setMode] = useState<Mode>("title");
+  const [jump, setJump] = useState<number | null>(null);
   const [confirmErase, setConfirmErase] = useState(false);
   const [typeStep, setTypeStep] = useState(0);
   const reduced = useReducedMotion();
@@ -126,6 +127,9 @@ export function PlagueApp() {
                 Journey through Egypt from the Nile to the night of Passover. Follow the order of the plagues, see who was spared, and learn why & what was done on Passover night.
               </Label>
             </p>
+            <p className="text-sm text-gold-2">
+              <Label>The last night is the one that mattered.</Label>
+            </p>
             <div className="flex flex-wrap items-center gap-3 text-sm text-gold-2">
               <span className="tabular-nums">
                 {total} / 30 <Label>journey stars</Label>
@@ -133,7 +137,7 @@ export function PlagueApp() {
               {save.stars.order ? <Stars n={save.stars.order} /> : null}
             </div>
             <div className="flex flex-col gap-2">
-              <button type="button" className="btn" onClick={() => setMode("journey")}>
+              <button type="button" className="btn" onClick={() => { setJump(null); setMode("journey"); }}>
                 <Label>
                   {inProgress
                     ? `Continue at plague ${Math.min(save.step, 10) || 1}`
@@ -177,12 +181,15 @@ export function PlagueApp() {
 
       {mode === "journey" && (
         <Journey
-          start={save.finished ? 0 : save.step}
+          start={jump ?? (save.finished ? 0 : save.step)}
           muted={save.muted}
           reduced={reduced}
           stars={save.stars}
           onToggleMute={toggleMute}
-          onExit={() => setMode("title")}
+          onExit={() => {
+            setJump(null);
+            setMode("title");
+          }}
           onOrder={() => setMode("order")}
           onMatch={() => setMode("effect")}
           onRecord={() => setMode("record")}
@@ -231,6 +238,10 @@ export function PlagueApp() {
           stars={save.stars}
           onToggleMute={toggleMute}
           onExit={() => setMode("title")}
+          onPlay={(id) => {
+            setJump(id);
+            setMode("journey");
+          }}
         />
       )}
 

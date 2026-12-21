@@ -386,5 +386,12 @@ export const ES: Record<string, string> = {
     "“¡Levántense, salgan de en medio de mi pueblo, ustedes y el resto de los israelitas, y vayan a servir a Jehová! Llévense sus rebaños y su ganado, y váyanse.”",
   "The Nile at dawn, before the plagues": "El Nilo al amanecer, antes de las plagas",
   "Israel leaving Egypt by night under a full moon": "Israel saliendo de Egipto de noche bajo la luna llena",
+  "The last night is the one that mattered.": "La última noche fue la que importó.",
+  "Try this one again": "Intenta esta otra vez",
+  "Try the warning again": "Intenta la advertencia otra vez",
+  Place: "Lugar",
+  "should be": "debe ser",
+  "This was plague": "Esta fue la plaga",
+  "Play this one": "Juega esta",
   Lit: "Encendida",
 };

@@ -498,6 +498,16 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
     setSafe((s) => [...s, id]);
   }
 
+  function retry() {
+    leftRef.current = 12;
+    setRunning(false);
+    setLeft(12);
+    setSafe([]);
+    setFallen(false);
+    setHinted(false);
+    setNudge(false);
+  }
+
   function hint() {
     setHinted(true);
     setSafe(OUTSIDE.map((o) => o.id));
@@ -577,9 +587,16 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
           </div>
         )}
         {fallen && (
-          <button type="button" className="btn" onClick={() => onSolved(stars)}>
-            <Label>What it showed</Label>
-          </button>
+          <div className="flex flex-col gap-2">
+            {saved < 5 && (
+              <button type="button" className="btn-line" onClick={retry}>
+                <Label>Try the warning again</Label>
+              </button>
+            )}
+            <button type="button" className="btn" onClick={() => onSolved(stars)}>
+              <Label>What it showed</Label>
+            </button>
+          </div>
         )}
       </div>
     </>

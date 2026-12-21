@@ -193,6 +193,9 @@ export function Journey({
             >
               <Label>{plague.id === 10 ? "Pharaoh lets them leave" : "Next plague"}</Label>
             </button>
+            <button type="button" className="btn-ghost" onClick={() => setPhase("play")}>
+              <Label>Try this one again</Label>
+            </button>
           </div>
         </>
       )}

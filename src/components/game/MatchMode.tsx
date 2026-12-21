@@ -116,6 +116,11 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
             {picked && (
               <>
                 <p className="text-sm text-muted">
+                  {picked !== question.answer && (
+                    <>
+                      <Label>This was plague</Label> {question.plague.id}: {question.plague.short}.{" "}
+                    </>
+                  )}
                   {question.plague.scripture}. {kind === "effect" ? question.plague.affected : question.plague.godNote}
                 </p>
                 <button

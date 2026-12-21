@@ -7,9 +7,10 @@ type Props = {
   stars: Record<string, number>;
   onToggleMute: () => void;
   onExit: () => void;
+  onPlay: (id: number) => void;
 };
 
-export function Record({ muted, stars, onToggleMute, onExit }: Props) {
+export function Record({ muted, stars, onToggleMute, onExit, onPlay }: Props) {
   useLanguage();
   const plagues = getPlagues();
   return (
@@ -41,6 +42,9 @@ export function Record({ muted, stars, onToggleMute, onExit }: Props) {
                 <span className="text-gold">{plague.god}. </span>
                 {plague.godNote}
               </p>
+              <button type="button" className="btn" onClick={() => onPlay(plague.id)}>
+                <Label>Play this one</Label>
+              </button>
             </div>
           </details>
         ))}
