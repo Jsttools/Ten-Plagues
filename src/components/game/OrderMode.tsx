@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { PLAGUES, plagueById, shuffle } from "@/game/data";
+import { plagueById } from "@/game/locale";
+import { useLanguage } from "@/game/i18n";
+import { PLAGUES, shuffle } from "@/game/data";
 import { sfx } from "@/game/audio";
 import { Label, Stars, TopBar } from "./ui";
 
@@ -12,6 +14,7 @@ type Props = {
 };
 
 export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props) {
+  useLanguage();
   const [bank, setBank] = useState<number[] | null>(null);
   const [slots, setSlots] = useState<(number | null)[]>(Array.from({ length: 10 }, () => null));
   const [selected, setSelected] = useState<number | null>(null);
@@ -71,10 +74,16 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
       <TopBar title="Put them in order" onBack={onExit} muted={muted} onToggleMute={onToggleMute} />
       <div className="panel">
         <div className="flex items-center justify-between gap-3">
-          <p>Tap a plague, then tap its place. The first is the Nile. The last is Passover night.</p>
+          <p>
+            <Label>Tap a plague, then tap its place. The first is the Nile. The last is Passover night.</Label>
+          </p>
           {best > 0 && <Stars n={best} />}
         </div>
-        {!bank && <p className="text-muted">Shuffling the plagues…</p>}
+        {!bank && (
+          <p className="text-muted">
+            <Label>Shuffling the plagues…</Label>
+          </p>
+        )}
         <ol className="flex flex-col gap-2">
           {slots.map((id, index) => (
             <li key={index}>
@@ -87,7 +96,7 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
               >
                 <span className="num">{index + 1}</span>
                 <span>
-                  {id ? plagueById(id).short : "Empty"}
+                  {id ? plagueById(id).short : <Label>Empty</Label>}
                   {cleared && id ? ` — ${plagueById(id).effect}` : ""}
                 </span>
               </button>
@@ -96,8 +105,14 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
         </ol>
         {wrong.length > 0 && !cleared && (
           <p className="text-sm text-crimson">
-            {wrong.length === 1 ? "One place is off." : `${wrong.length} places are off.`} Tap a filled slot to
-            take it back.
+            {wrong.length === 1 ? (
+              <Label>One place is off.</Label>
+            ) : (
+              <>
+                {wrong.length} <Label>places are off.</Label>
+              </>
+            )}{" "}
+            <Label>Tap a filled slot to take it back.</Label>
           </p>
         )}
         <div className="flex flex-wrap gap-2">
@@ -119,7 +134,7 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
         ) : (
           <>
             <p className="text-gold">
-              In order — and from the flies onward, only Egypt was struck. Goshen was spared.
+              <Label>In order — and from the flies onward, only Egypt was struck. Goshen was spared.</Label>
             </p>
             <Stars n={checks === 1 ? 3 : checks === 2 ? 2 : 1} />
             <button type="button" className="btn" onClick={onExit}>

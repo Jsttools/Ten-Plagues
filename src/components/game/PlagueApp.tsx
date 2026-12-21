@@ -7,6 +7,7 @@ import { Journey } from "./Journey";
 import { MatchMode } from "./MatchMode";
 import { OrderMode } from "./OrderMode";
 import { Record } from "./Record";
+import { useLanguage } from "@/game/i18n";
 import { Label, Stars } from "./ui";
 
 const TYPE_KEY = "ten-plagues-type";
@@ -44,6 +45,7 @@ function useReducedMotion() {
 }
 
 export function PlagueApp() {
+  useLanguage();
   const [save, setSave] = useState<Save>(EMPTY);
   const [mode, setMode] = useState<Mode>("title");
   const [confirmErase, setConfirmErase] = useState(false);
@@ -120,8 +122,9 @@ export function PlagueApp() {
               <Label>The Ten Plagues</Label>
             </h1>
             <p className="max-w-sm text-lg text-papyrus">
-              Walk Egypt from the Nile to Passover night. Learn the order, who was spared, and why the blood
-              had to be on the door.
+              <Label>
+                Walk Egypt from the Nile to Passover night. Learn the order, who was spared, and why the blood had to be on the door.
+              </Label>
             </p>
             <div className="flex flex-wrap items-center gap-3 text-sm text-gold-2">
               <span className="tabular-nums">

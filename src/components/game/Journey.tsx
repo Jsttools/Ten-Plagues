@@ -1,5 +1,7 @@
 import { useState, type ReactElement } from "react";
-import { ART, PLAGUES, SOURCE, plagueById } from "@/game/data";
+import { ART } from "@/game/data";
+import { getPlagues, getSource, plagueById } from "@/game/locale";
+import { useLanguage } from "@/game/i18n";
 import { sfx } from "@/game/audio";
 import {
   BloodPlay,
@@ -56,6 +58,8 @@ export function Journey({
   onMatch,
   onRecord,
 }: Props) {
+  useLanguage();
+  const plagues = getPlagues();
   const [step, setStep] = useState(start);
   const [phase, setPhase] = useState<"play" | "lesson">("play");
   const [earned, setEarned] = useState<1 | 2 | 3>(3);
@@ -89,13 +93,17 @@ export function Journey({
           <Frame src={ART.nile} alt="The Nile at dawn, before the plagues" />
           <div className="panel">
             <p className="kicker">Exodus 5–7</p>
-            <h1 className="text-3xl text-papyrus">“Let my people go.”</h1>
+            <h1 className="text-3xl text-papyrus">
+              <Label>“Let my people go.”</Label>
+            </h1>
             <p>
-              The Israelites were slaves in Egypt. Jehovah sent Moses and Aaron to Pharaoh with one message:
-              let Israel go, so that they could serve him in the wilderness. Pharaoh said he did not know
-              Jehovah, and he would not let them go. He made the work harder.
+              <Label>
+                The Israelites were slaves in Egypt. Jehovah sent Moses and Aaron to Pharaoh with one message: let Israel go, so that they could serve him in the wilderness. Pharaoh said he did not know Jehovah, and he would not let them go. He made the work harder.
+              </Label>
             </p>
-            <p>What did Jehovah tell Pharaoh to do?</p>
+            <p>
+              <Label>What did Jehovah tell Pharaoh to do?</Label>
+            </p>
             <button
               type="button"
               className={picked === "go" ? "choice good" : "choice"}
@@ -120,8 +128,9 @@ export function Journey({
             </button>
             {miss && (
               <p className="text-sm text-crimson">
-                That is Pharaoh’s stubbornness, not Jehovah’s command. The message was release — so Israel could
-                worship.
+                <Label>
+                  That is Pharaoh’s stubbornness, not Jehovah’s command. The message was release — so Israel could worship.
+                </Label>
               </p>
             )}
             <button type="button" className="btn" disabled={picked !== "go"} onClick={() => go(1)}>
@@ -149,22 +158,28 @@ export function Journey({
             <div className="lesson">
               <div className="flex items-center justify-between gap-3">
                 <p className="kicker">
-                  Plague {plague.id} · {plague.scripture}
+                  <Label>Plague</Label> {plague.id} · {plague.scripture}
                 </p>
                 <Stars n={Math.max(earned, stars[`j${plague.id}`] ?? 0)} />
               </div>
               <h2 className="text-2xl">{plague.name}</h2>
               <p>{plague.lesson}</p>
               <p>
-                <span className="text-gold">What happened. </span>
+                <span className="text-gold">
+                  <Label>What happened. </Label>
+                </span>
                 {plague.effect}
               </p>
               <p>
-                <span className="text-gold">Who was touched. </span>
+                <span className="text-gold">
+                  <Label>Who was touched. </Label>
+                </span>
                 {plague.affected}
               </p>
               <p>
-                <span className="text-gold">Egypt’s gods. </span>
+                <span className="text-gold">
+                  <Label>Egypt’s gods. </Label>
+                </span>
                 {plague.god}. {plague.godNote}
               </p>
             </div>
@@ -187,21 +202,24 @@ export function Journey({
           <Frame src={ART.exodus} alt="Israel leaving Egypt by night under a full moon" />
           <div className="panel">
             <p className="kicker">Exodus 12</p>
-            <h1 className="text-4xl">They went out that night.</h1>
+            <h1 className="text-4xl">
+              <Label>They went out that night.</Label>
+            </h1>
             <p>
-              After the tenth plague Pharaoh told Moses and Aaron to take the people, the flocks, and the herds,
-              and go. Israel left under a full moon, arranged by family and tribe — about 600,000 men, besides
-              women and children, and a great mixed crowd who went to worship Jehovah too.
+              <Label>
+                After the tenth plague Pharaoh told Moses and Aaron to take the people, the flocks, and the herds, and go. Israel left under a full moon, arranged by family and tribe — about 600,000 men, besides women and children, and a great mixed crowd who went to worship Jehovah too.
+              </Label>
             </p>
             <blockquote className="text-2xl leading-snug text-gold-2">
-              “For this very reason I have let you remain: to show my power and to have my name declared in all
-              the earth.”
+              <Label>
+                “For this very reason I have let you remain: to show my power and to have my name declared in all the earth.”
+              </Label>
             </blockquote>
             <p className="text-sm text-muted">Exodus 9:16; Romans 9:17</p>
             <p>
-              Journey stars:{" "}
+              <Label>Journey stars:</Label>{" "}
               <span className="tabular-nums text-gold">
-                {PLAGUES.reduce((sum, p) => sum + (stars[`j${p.id}`] ?? 0), 0)}
+                {plagues.reduce((sum, p) => sum + (stars[`j${p.id}`] ?? 0), 0)}
               </span>{" "}
               / 30
             </p>
@@ -219,7 +237,9 @@ export function Journey({
                 <Label>Walk through again</Label>
               </button>
             </div>
-            <p className="text-sm text-muted">{SOURCE}</p>
+            <p className="text-sm text-muted">
+              <Label>{getSource()}</Label>
+            </p>
           </div>
         </>
       )}

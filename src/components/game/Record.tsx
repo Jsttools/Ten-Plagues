@@ -1,5 +1,6 @@
-import { PLAGUES, SOURCE } from "@/game/data";
-import { Stars, TopBar } from "./ui";
+import { getPlagues, getSource } from "@/game/locale";
+import { useLanguage } from "@/game/i18n";
+import { Label, Stars, TopBar } from "./ui";
 
 type Props = {
   muted: boolean;
@@ -9,15 +10,18 @@ type Props = {
 };
 
 export function Record({ muted, stars, onToggleMute, onExit }: Props) {
+  useLanguage();
+  const plagues = getPlagues();
   return (
     <div className="min-h-dvh">
       <TopBar title="The record" onBack={onExit} muted={muted} onToggleMute={onToggleMute} />
       <div className="panel">
         <p>
-          Ten plagues, in the order they came. From the flies onward, Jehovah spared the Israelites in Goshen.
-          The signs judged the gods of Egypt and made his name known.
+          <Label>
+            Ten plagues, in the order they came. From the flies onward, Jehovah spared the Israelites in Goshen. The signs judged the gods of Egypt and made his name known.
+          </Label>
         </p>
-        {PLAGUES.map((plague) => (
+        {plagues.map((plague) => (
           <details key={plague.id} className="scroll-card">
             <summary>
               <img src={plague.image} alt="" className="thumb" />
@@ -40,7 +44,9 @@ export function Record({ muted, stars, onToggleMute, onExit }: Props) {
             </div>
           </details>
         ))}
-        <p className="text-sm text-muted">{SOURCE}</p>
+        <p className="text-sm text-muted">
+          <Label>{getSource()}</Label>
+        </p>
       </div>
     </div>
   );

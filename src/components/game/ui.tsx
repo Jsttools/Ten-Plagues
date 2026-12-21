@@ -85,10 +85,11 @@ export function Frame({
   shake?: boolean;
   children?: ReactNode;
 }) {
+  const shownAlt = usePhrase(alt);
   return (
     <div className={shake ? "stage shake" : "stage"}>
       <div className="frame">
-        <img src={src} alt={alt} className={door ? "door-img" : "wide-img"} />
+        <img src={src} alt={shownAlt} className={door ? "door-img" : "wide-img"} />
         {children}
       </div>
     </div>

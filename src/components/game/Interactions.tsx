@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ART } from "@/game/data";
 import { sfx } from "@/game/audio";
 import { Frame, Label, rate } from "./ui";
+import { usePhrase } from "@/game/i18n";
 
 export type PlayProps = {
   reduced: boolean;
@@ -9,7 +10,11 @@ export type PlayProps = {
 };
 
 function Note({ children }: { children: string }) {
-  return <p className="text-sm text-muted">{children}</p>;
+  return <p className="text-sm text-muted">{usePhrase(children)}</p>;
+}
+
+function Line({ children }: { children: string }) {
+  return <>{usePhrase(children)}</>;
 }
 
 export function BloodPlay({ reduced, onSolved }: PlayProps) {
@@ -41,9 +46,11 @@ export function BloodPlay({ reduced, onSolved }: PlayProps) {
       </Frame>
       <div className="panel">
         <p>
-          {struck
-            ? "Aaron’s staff struck the water. The Nile, the canals, and the pools became blood. The fish died, and the river stank. No one could drink from it."
-            : "In the morning Pharaoh is at the Nile. Tap the water — Aaron strikes it with his staff."}
+          <Line>
+            {struck
+              ? "Aaron’s staff struck the water. The Nile, the canals, and the pools became blood. The fish died, and the river stank. No one could drink from it."
+              : "In the morning Pharaoh is at the Nile. Tap the water — Aaron strikes it with his staff."}
+          </Line>
         </p>
         {!struck ? (
           <div className="flex flex-wrap gap-2">
@@ -109,7 +116,11 @@ export function FrogsPlay({ onSolved }: PlayProps) {
     <>
       <Frame src={ART.frogs} alt="Frogs covering an Egyptian house, oven, and courtyard" />
       <div className="panel">
-        <p>{done ? "When the frogs died, Egypt piled them in heaps. The land stank." : note}</p>
+        <p>
+          <Line>
+            {done ? "When the frogs died, Egypt piled them in heaps. The land stank." : note}
+          </Line>
+        </p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {FROG_PLACES.map((place) => (
             <button
@@ -119,7 +130,7 @@ export function FrogsPlay({ onSolved }: PlayProps) {
               onClick={() => tapPlace(place.id)}
               aria-pressed={found.includes(place.id)}
             >
-              {place.label}
+              <Line>{place.label}</Line>
             </button>
           ))}
           <button type="button" className="choice" onClick={tapWrong}>
@@ -165,9 +176,11 @@ export function GnatsPlay({ reduced, onSolved }: PlayProps) {
       </Frame>
       <div className="panel">
         <p>
-          {struck
-            ? "The dust became gnats, small biting insects, on people and animals. The magicians failed. “This is the finger of God!”"
-            : "Aaron is to strike the dust of the ground. The magicians of Egypt will not be able to copy what happens."}
+          <Line>
+            {struck
+              ? "The dust became gnats, small biting insects, on people and animals. The magicians failed. “This is the finger of God!”"
+              : "Aaron is to strike the dust of the ground. The magicians of Egypt will not be able to copy what happens."}
+          </Line>
         </p>
         {!struck ? (
           <div className="flex flex-wrap gap-2">
@@ -239,19 +252,21 @@ export function FliesPlay({ onSolved }: PlayProps) {
           onClick={() => place("egypt")}
         >
           <Label>Egypt</Label>
-          {placed.egypt ? " — swarms" : ""}
+          {placed.egypt ? <Line> — swarms</Line> : ""}
         </button>
         <button
           type="button"
           className={placed.goshen ? "land right good" : "land right"}
           onClick={() => place("goshen")}
         >
-          Goshen
-          {placed.goshen ? " — spared" : ""}
+          <Label>Goshen</Label>
+          {placed.goshen ? <Line> — spared</Line> : ""}
         </button>
       </Frame>
       <div className="panel">
-        <p>{note}</p>
+        <p>
+          <Line>{note}</Line>
+        </p>
         <div className="flex flex-wrap gap-2">
           {SIGNS.map((sign) => (
             <button
@@ -261,7 +276,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
               onClick={() => setPicked(sign.id)}
               disabled={Object.values(placed).includes(sign.id)}
             >
-              {sign.label}
+              <Line>{sign.label}</Line>
             </button>
           ))}
         </div>
@@ -274,7 +289,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
             <Label>Hint</Label>
           </button>
         )}
-        <Note>Gadflies — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.</Note>
+        <Note>Tábanos — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.</Note>
       </div>
     </>
   );
@@ -305,9 +320,11 @@ export function LivestockPlay({ onSolved }: PlayProps) {
       <Frame src={ART.livestock} alt="Still herds in an Egyptian field, and a living flock beyond the canal" />
       <div className="panel">
         <p>
-          {done
-            ? "Horses, donkeys, camels, cattle, and flocks of the Egyptians died. Pharaoh sent men to look — Israel’s livestock were untouched."
-            : note}
+          <Line>
+            {done
+              ? "Horses, donkeys, camels, cattle, and flocks of the Egyptians died. Pharaoh sent men to look — Israel’s livestock were untouched."
+              : note}
+          </Line>
         </p>
         <HerdRow
           title="Egyptian horses, cattle, and flocks"
@@ -355,7 +372,9 @@ function HerdRow({
 }) {
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-line bg-ink-2 p-3">
-      <p className="font-medium">{title}</p>
+      <p className="font-medium">
+        <Line>{title}</Line>
+      </p>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={value === "died" ? "chip on" : "chip"} onClick={onDied}>
           <Label>Died in the pestilence</Label>
@@ -393,9 +412,11 @@ export function SoresPlay({ reduced, onSolved }: PlayProps) {
       </Frame>
       <div className="panel">
         <p>
-          {thrown
-            ? "The ashes became fine dust over Egypt. Sores broke out on people and on animals. The magicians could not stand before Moses."
-            : "Take soot from a kiln and throw it toward the sky, in Pharaoh’s sight."}
+          <Line>
+            {thrown
+              ? "The ashes became fine dust over Egypt. Sores broke out on people and on animals. The magicians could not stand before Moses."
+              : "Take soot from a kiln and throw it toward the sky, in Pharaoh’s sight."}
+          </Line>
         </p>
         {!thrown ? (
           <div className="flex flex-wrap gap-2">
@@ -500,11 +521,13 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
       </Frame>
       <div className="panel">
         <p>
-          {fallen
-            ? saved === 5
-              ? "Everyone you warned got under shelter. Jehovah had said the hail would kill whatever stayed in the field. Goshen had no hail."
-              : `${saved} of 5 made it inside. In Egypt, those who ignored Jehovah’s warning stayed out — and the hail struck them. Goshen was untouched.`
-            : "Jehovah warns Egypt before the hail: bring servants and livestock in. You have a few seconds."}
+          <Line>
+            {fallen
+              ? saved === 5
+                ? "Everyone you warned got under shelter. Jehovah had said the hail would kill whatever stayed in the field. Goshen had no hail."
+                : `${saved} of 5 made it inside. In Egypt, those who ignored Jehovah’s warning stayed out — and the hail struck them. Goshen was untouched.`
+              : "Jehovah warns Egypt before the hail: bring servants and livestock in. You have a few seconds."}
+          </Line>
         </p>
         {running && !fallen && (
           <div className="meter" aria-hidden>
@@ -512,7 +535,10 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
           </div>
         )}
         {running && !fallen && (
-          <p className="tabular-nums text-sm text-gold">{left.toFixed(1)}s before the hail</p>
+          <p className="tabular-nums text-sm text-gold">
+            {left.toFixed(1)}
+            <Line>s before the hail</Line>
+          </p>
         )}
         <div className="flex flex-wrap gap-2">
           {OUTSIDE.map((item) => (
@@ -523,17 +549,23 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
               onClick={() => shelter(item.id)}
               disabled={fallen}
             >
-              {safe.includes(item.id) ? `${item.label} — inside` : item.label}
+              {safe.includes(item.id) ? (
+                <>
+                  <Line>{item.label}</Line>
+                  <Line> — inside</Line>
+                </>
+              ) : (
+                <Line>{item.label}</Line>
+              )}
             </button>
           ))}
         </div>
         {nudge && !running && (
-          <p className="text-sm text-gold">Give the warning first. Then bring each one under shelter.</p>
+          <p className="text-sm text-gold">
+            <Line>Give the warning first. Then bring each one under shelter.</Line>
+          </p>
         )}
-        <p className="text-sm text-muted">
-          Already inside: one household that feared Jehovah’s word. Goshen needs no shelter — the hail will not
-          fall there.
-        </p>
+        <Note>Already inside: one household that feared Jehovah’s word. Goshen needs no shelter — the hail will not fall there.</Note>
         {!running && !fallen && (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={() => setRunning(true)}>
@@ -608,9 +640,11 @@ export function LocustsPlay({ onSolved }: PlayProps) {
       <Frame src={ART.locusts} alt="A locust swarm darkening the sky and stripping the fields" />
       <div className="panel">
         <p>
-          {done
-            ? "The east wind brought locusts until the land was dark with them. They ate everything green the hail had left. Later a west wind hurled them into the Red Sea."
-            : "Hold the east wind, or send gusts, until the swarm arrives. Nothing like it had come on Egypt before — or would again."}
+          <Line>
+            {done
+              ? "The east wind brought locusts until the land was dark with them. They ate everything green the hail had left. Later a west wind hurled them into the Red Sea."
+              : "Hold the east wind, or send gusts, until the swarm arrives. Nothing like it had come on Egypt before — or would again."}
+          </Line>
         </p>
         <div className="meter" aria-valuenow={Math.round(fill * 100)} aria-valuemin={0} aria-valuemax={100} role="meter">
           <span style={{ width: `${fill * 100}%` }} />
@@ -639,7 +673,7 @@ export function LocustsPlay({ onSolved }: PlayProps) {
                 if (e.key === " " || e.key === "Enter") holding.current = false;
               }}
             >
-              Hold the east wind
+              <Label>Hold the east wind</Label>
             </button>
             <button type="button" className="btn-line" onClick={gust}>
               <Label>Send a gust</Label>
@@ -703,9 +737,11 @@ export function DarknessPlay({ onSolved }: PlayProps) {
       </Frame>
       <div className="panel">
         <p>
-          {done
-            ? "Three days of darkness that could be felt. Egypt could not move. Israel had light where they lived."
-            : note}
+          <Line>
+            {done
+              ? "Three days of darkness that could be felt. Egypt could not move. Israel had light where they lived."
+              : note}
+          </Line>
         </p>
         <div className="flex flex-wrap gap-2">
           {goshen.map((id, i) => (
@@ -832,10 +868,10 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
         {passed && !reduced && <div className="passover-light" />}
       </Frame>
       <div className="panel">
-        <p>{note}</p>
-        <p className="text-sm text-muted">
-          They were to roast it, eat it with unleavened bread, dressed, sandals on, staff in hand — ready to leave.
+        <p>
+          <Line>{note}</Line>
         </p>
+        <Note>They were to roast it, eat it with unleavened bread, dressed, sandals on, staff in hand — ready to leave.</Note>
         {!passed ? (
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn" onClick={midnight}>
@@ -848,10 +884,13 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
         ) : (
           <>
             <blockquote className="font-display text-xl leading-snug text-gold-2">
-              “Get up, get out from among my people, you and the rest of the Israelites, and go, serve Jehovah.
-              Take your flocks and your herds, and go.”
+              <Line>
+                “Get up, get out from among my people, you and the rest of the Israelites, and go, serve Jehovah. Take your flocks and your herds, and go.”
+              </Line>
             </blockquote>
-            <p className="text-sm text-muted">Exodus 12:31–32 — Pharaoh’s words that night.</p>
+            <p className="text-sm text-muted">
+              <Line>Exodus 12:31–32 — Pharaoh’s words that night.</Line>
+            </p>
             <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
               <Label>What it showed</Label>
             </button>

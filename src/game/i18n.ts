@@ -1,3 +1,4 @@
+import { ES } from "@/game/es";
 import { useEffect, useState } from "react";
 
 export const LANGUAGES: ReadonlyArray<readonly [string, string]> = [
@@ -49,9 +50,19 @@ export function chooseLanguage(code: string) {
 const memory = new Map<string, string>();
 const inflight = new Map<string, Promise<string>>();
 
-/** Sends one app label to Google Translate. Story text is never passed here. */
+export function useLanguage() {
+  const [lang, setLang] = useState(currentLanguage);
+  useEffect(() => subscribeLanguage(() => setLang(currentLanguage())), []);
+  return lang;
+}
+
+/** Sends one app label to Google Translate. Spanish uses the curated map instead. */
 export async function translateLine(text: string, lang = currentLanguage()) {
   if (!text || lang === "en") return text;
+  if (lang === "es") {
+    const clean = text.replace(/\s+/g, " ").trim();
+    return ES[text] ?? ES[clean] ?? text;
+  }
   const key = `${lang}\n${text}`;
   const known = memory.get(key);
   if (known) return known;

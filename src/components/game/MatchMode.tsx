@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { PLAGUES, shuffle, type Plague } from "@/game/data";
+import { getPlagues } from "@/game/locale";
+import { useLanguage } from "@/game/i18n";
+import { shuffle, type Plague } from "@/game/data";
 import { sfx } from "@/game/audio";
 import { Label, Stars, TopBar } from "./ui";
 
@@ -21,9 +23,10 @@ type Props = {
 };
 
 function build(kind: Kind): Question[] {
-  return shuffle(PLAGUES).map((plague) => {
+  const plagues = getPlagues();
+  return shuffle(plagues).map((plague) => {
     const answer = kind === "effect" ? plague.effect : plague.god;
-    const pool = PLAGUES.filter((other) => other.id !== plague.id).map((other) =>
+    const pool = plagues.filter((other) => other.id !== plague.id).map((other) =>
       kind === "effect" ? other.effect : other.god,
     );
     return { plague, answer, options: shuffle([answer, ...shuffle(pool).slice(0, 3)]) };
@@ -38,6 +41,7 @@ function starsFor(correct: number): 1 | 2 | 3 | 0 {
 }
 
 export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: Props) {
+  useLanguage();
   const [questions, setQuestions] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
@@ -74,7 +78,11 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
     <div className="min-h-dvh">
       <TopBar title={title} onBack={onExit} muted={muted} onToggleMute={onToggleMute} />
       <div className="panel">
-        {!questions && <p className="text-muted">Opening the scroll…</p>}
+        {!questions && (
+          <p className="text-muted">
+            <Label>Opening the scroll…</Label>
+          </p>
+        )}
         {question && !finished && (
           <>
             <div className="flex items-center justify-between gap-3">
@@ -126,15 +134,19 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
         )}
         {finished && questions && (
           <>
-            <p className="kicker">Score</p>
+            <p className="kicker">
+              <Label>Score</Label>
+            </p>
             <h2 className="text-4xl tabular-nums">
               {correctCount} / {questions.length}
             </h2>
             <Stars n={starsFor(correctCount)} />
             <p className="text-muted">
-              {correctCount === 10
-                ? "All ten. The order and the meaning are both in place."
-                : "The record is still there if you want to read a plague again, then retry."}
+              <Label>
+                {correctCount === 10
+                  ? "All ten. The order and the meaning are both in place."
+                  : "The record is still there if you want to read a plague again, then retry."}
+              </Label>
             </p>
             <button type="button" className="btn" onClick={onExit}>
               Back

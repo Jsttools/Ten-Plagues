@@ -1,6 +1,5 @@
-import { MORE_INFO } from "@/game/data";
-import { LANGUAGES, chooseLanguage, currentLanguage } from "@/game/i18n";
-import { useEffect, useState } from "react";
+import { getMoreInfo } from "@/game/locale";
+import { LANGUAGES, chooseLanguage, useLanguage } from "@/game/i18n";
 import { Label, TopBar } from "./ui";
 
 type Props = {
@@ -10,10 +9,7 @@ type Props = {
 };
 
 export function Help({ muted, onToggleMute, onExit }: Props) {
-  const [lang, setLang] = useState("en");
-  useEffect(() => {
-    setLang(currentLanguage());
-  }, []);
+  const lang = useLanguage();
 
   return (
     <div className="min-h-dvh">
@@ -27,11 +23,7 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
             className="lang-select"
             value={lang}
             aria-label="Language"
-            onChange={(event) => {
-              const next = event.target.value;
-              setLang(next);
-              chooseLanguage(next);
-            }}
+            onChange={(event) => chooseLanguage(event.target.value)}
           >
             {LANGUAGES.map(([code, name]) => (
               <option key={code} value={code}>
@@ -60,13 +52,14 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
         <h2 className="text-2xl">
           <Label>For more information</Label>
         </h2>
-        <a className="more-link" href={MORE_INFO} target="_blank" rel="noopener noreferrer">
+        <a className="more-link" href={getMoreInfo()} target="_blank" rel="noopener noreferrer">
           <Label>The Ten Plagues</Label>
         </a>
-        <p className="text-sm text-muted">— not an official publication of Jehovah’s Witnesses.</p>
         <p className="text-sm text-muted">
-          Information source jw.org, including Learn From the Bible lessons 19–21 and the summary “Egypt’s Gods
-          and the Ten Plagues.”
+          <Label>— not an official publication of Jehovah’s Witnesses.</Label>
+        </p>
+        <p className="text-sm text-muted">
+          <Label>Information source jw.org, including Learn From the Bible lessons 19–21 and the summary “Egypt’s Gods and the Ten Plagues.”</Label>
         </p>
       </div>
     </div>
