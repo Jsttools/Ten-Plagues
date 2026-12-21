@@ -1,7 +1,8 @@
-import { useState, type ReactElement } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { ART } from "@/game/data";
 import { getPlagues, getSource, plagueById } from "@/game/locale";
-import { useLanguage } from "@/game/i18n";
+import { useLanguage, currentLanguage } from "@/game/i18n";
+import { speak, stopSpeak, useA11y } from "@/game/a11y";
 import { sfx } from "@/game/audio";
 import {
   BloodPlay,
@@ -59,6 +60,7 @@ export function Journey({
   onRecord,
 }: Props) {
   useLanguage();
+  const a11y = useA11y();
   const plagues = getPlagues();
   const [step, setStep] = useState(start);
   const [phase, setPhase] = useState<"play" | "lesson">("play");
@@ -77,6 +79,15 @@ export function Journey({
   const plague = step >= 1 && step <= 10 ? plagueById(step) : null;
   const Play = plague ? PLAYS[plague.id] : null;
   const title = step === 0 ? "Before the plagues" : step === 11 ? "Let my people go" : (plague?.short ?? "");
+
+  useEffect(() => {
+    if (phase !== "lesson" || !plague || !a11y.read) return;
+    speak(
+      [plague.name, plague.lesson, plague.effect, plague.affected, `${plague.god}. ${plague.godNote}`].join(". "),
+      currentLanguage(),
+    );
+    return () => stopSpeak();
+  }, [phase, plague, a11y.read]);
 
   return (
     <div className="min-h-dvh">
@@ -196,6 +207,20 @@ export function Journey({
             <button type="button" className="btn-ghost" onClick={() => setPhase("play")}>
               <Label>Try this one again</Label>
             </button>
+            {a11y.read && (
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() =>
+                  speak(
+                    [plague.name, plague.lesson, plague.effect, plague.affected, `${plague.god}. ${plague.godNote}`].join(". "),
+                    currentLanguage(),
+                  )
+                }
+              >
+                <Label>Read the lesson</Label>
+              </button>
+            )}
           </div>
         </>
       )}

@@ -1,5 +1,6 @@
 import { getMoreInfo } from "@/game/locale";
 import { LANGUAGES, chooseLanguage, useLanguage } from "@/game/i18n";
+import { toggleA11y, useA11y, type A11y } from "@/game/a11y";
 import { Label, TopBar } from "./ui";
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
 
 export function Help({ muted, onToggleMute, onExit }: Props) {
   const lang = useLanguage();
+  const a11y = useA11y();
 
   return (
     <div className="min-h-dvh">
@@ -35,6 +37,31 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
         <p className="text-sm text-muted">
           <Label>Only app labels are sent to Google to translate.</Label>
         </p>
+
+        <h2 className="text-2xl">
+          <Label>Accessibility</Label>
+        </h2>
+        <A11yRow
+          label="High contrast"
+          on={a11y.contrast}
+          setting="contrast"
+        />
+        <A11yRow
+          label="Bigger targets"
+          on={a11y.targets}
+          setting="targets"
+        />
+        <A11yRow
+          label="Don’t use color alone"
+          note="Add a check"
+          on={a11y.checks}
+          setting="checks"
+        />
+        <A11yRow
+          label="Read the lesson"
+          on={a11y.read}
+          setting="read"
+        />
 
         <h2 className="text-2xl">
           <Label>How to play</Label>
@@ -63,5 +90,41 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
         </p>
       </div>
     </div>
+  );
+}
+
+function A11yRow({
+  label,
+  note,
+  on,
+  setting,
+}: {
+  label: string;
+  note?: string;
+  on: boolean;
+  setting: keyof A11y;
+}) {
+  return (
+    <button
+      type="button"
+      className="a11y-row"
+      role="switch"
+      aria-checked={on}
+      onClick={() => toggleA11y(setting)}
+    >
+      <span className="min-w-0 text-left">
+        <span className="block font-medium">
+          <Label>{label}</Label>
+        </span>
+        {note ? (
+          <span className="block text-sm text-muted">
+            <Label>{note}</Label>
+          </span>
+        ) : null}
+      </span>
+      <span className={on ? "a11y-pill on" : "a11y-pill"}>
+        <Label>{on ? "On" : "Off"}</Label>
+      </span>
+    </button>
   );
 }

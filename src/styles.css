@@ -516,3 +516,124 @@
     animation: none !important;
   }
 }
+
+.a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-ink-2);
+  color: var(--color-papyrus);
+  text-align: left;
+}
+
+.a11y-pill {
+  flex: none;
+  min-width: 3.2rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.a11y-pill.on {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  border-color: var(--color-gold);
+}
+
+html.a11y-contrast {
+  --color-ink: #000000;
+  --color-ink-2: #141414;
+  --color-papyrus: #fff8e7;
+  --color-muted: #ffe7b0;
+  --color-gold: #ffd24a;
+  --color-gold-2: #fff1c2;
+  --color-crimson: #ff5c4d;
+  --color-line: #ffe7b0;
+}
+
+html.a11y-contrast .title-tools,
+html.a11y-contrast .topbar {
+  background: #000000;
+}
+
+html.a11y-contrast .btn {
+  background: #ffd24a;
+  color: #000000;
+}
+
+html.a11y-targets .btn,
+html.a11y-targets .btn-ghost,
+html.a11y-targets .btn-line,
+html.a11y-targets .chip,
+html.a11y-targets .slot,
+html.a11y-targets .choice,
+html.a11y-targets .land,
+html.a11y-targets .a11y-row,
+html.a11y-targets .type-btn,
+html.a11y-targets .lang-select {
+  min-height: 60px;
+  font-size: 1.08rem;
+}
+
+html.a11y-targets .zone {
+  min-height: 72px;
+  font-size: 0.95rem;
+}
+
+html.a11y-targets .lamp {
+  width: 68px;
+  height: 68px;
+}
+
+html.a11y-targets .strike-target {
+  height: 54%;
+  font-size: 1.15rem;
+}
+
+html.a11y-checks .choice.good::after,
+html.a11y-checks .chip.on::after,
+html.a11y-checks .land.good::after,
+html.a11y-checks .slot.on::after,
+html.a11y-checks .zone.marked::after,
+html.a11y-checks .zone.ready::after {
+  content: " ✓";
+  font-weight: 800;
+}
+
+html.a11y-checks .choice.bad::after,
+html.a11y-checks .slot.bad::after,
+html.a11y-checks .land.bad::after {
+  content: " ✕";
+  font-weight: 800;
+}
+
+html.a11y-checks .zone.marked,
+html.a11y-checks .zone.ready {
+  color: #fff8e7;
+  font-size: 0.85rem;
+}
+
+html.a11y-checks .lamp.lit .sr {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+html.a11y-checks .pips i.did,
+html.a11y-checks .pips i.now {
+  outline: 2px solid var(--color-papyrus);
+  outline-offset: 1px;
+}

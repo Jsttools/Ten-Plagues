@@ -8,6 +8,7 @@ import { MatchMode } from "./MatchMode";
 import { OrderMode } from "./OrderMode";
 import { Record } from "./Record";
 import { useLanguage } from "@/game/i18n";
+import { useA11y } from "@/game/a11y";
 import { Label, Stars } from "./ui";
 
 const TYPE_KEY = "ten-plagues-type";
@@ -46,6 +47,7 @@ function useReducedMotion() {
 
 export function PlagueApp() {
   useLanguage();
+  useA11y();
   const [save, setSave] = useState<Save>(EMPTY);
   const [mode, setMode] = useState<Mode>("title");
   const [jump, setJump] = useState<number | null>(null);

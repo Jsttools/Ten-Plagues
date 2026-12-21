@@ -1,6 +1,7 @@
 import { ArrowLeft, Star, Volume2, VolumeX } from "lucide-react";
 import type { ReactNode } from "react";
 import { usePhrase } from "@/game/i18n";
+import { useA11y } from "@/game/a11y";
 
 export function Label({ children }: { children: string }) {
   return <>{usePhrase(children)}</>;
@@ -8,16 +9,20 @@ export function Label({ children }: { children: string }) {
 
 export function Stars({ n }: { n: number }) {
   const shown = Math.max(0, Math.min(3, n));
+  const checks = useA11y().checks;
   return (
-    <span className="inline-flex gap-0.5" aria-label={`${shown} of 3 stars`}>
-      {[1, 2, 3].map((i) => (
-        <Star
-          key={i}
-          size={15}
-          aria-hidden
-          className={i <= shown ? "fill-gold text-gold" : "text-line"}
-        />
-      ))}
+    <span className="inline-flex items-center gap-1" aria-label={`${shown} of 3 stars`}>
+      <span className="inline-flex gap-0.5">
+        {[1, 2, 3].map((i) => (
+          <Star
+            key={i}
+            size={15}
+            aria-hidden
+            className={i <= shown ? "fill-gold text-gold" : "text-line"}
+          />
+        ))}
+      </span>
+      {checks ? <span className="text-xs tabular-nums text-papyrus">{shown}/3</span> : null}
     </span>
   );
 }
