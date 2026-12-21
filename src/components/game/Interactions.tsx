@@ -215,11 +215,17 @@ export function FliesPlay({ onSolved }: PlayProps) {
   const done = placed.egypt === "swarm" && placed.goshen === "spared";
 
   function place(land: "egypt" | "goshen") {
-    if (!picked || done) {
-      setNote("Choose a sign first, then tap Egypt or Goshen.");
-      return;
+    if (done) return;
+    let sign = picked;
+    if (!sign) {
+      const left = SIGNS.map((item) => item.id).filter((id) => !Object.values(placed).includes(id));
+      if (left.length === 1) sign = left[0];
+      else {
+        setNote("Choose a sign first, then tap Egypt or Goshen.");
+        return;
+      }
     }
-    const correct = (land === "egypt" && picked === "swarm") || (land === "goshen" && picked === "spared");
+    const correct = (land === "egypt" && sign === "swarm") || (land === "goshen" && sign === "spared");
     if (!correct) {
       sfx.no();
       setMisses((n) => n + 1);
@@ -232,7 +238,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
       return;
     }
     sfx.ok();
-    setPlaced((p) => ({ ...p, [land]: picked }));
+    setPlaced((p) => ({ ...p, [land]: sign }));
     setPicked(null);
     setNote("Right. The fourth plague drew a line Pharaoh could not ignore.");
   }
@@ -455,6 +461,11 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
   const leftRef = useRef(12);
 
   useEffect(() => {
+    const timer = window.setTimeout(() => setRunning(true), 900);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     if (!running || fallen) return;
     let raf = 0;
     let last = performance.now();
@@ -489,11 +500,7 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
 
   function shelter(id: string) {
     if (fallen || safe.includes(id)) return;
-    if (!running) {
-      setNudge(true);
-      sfx.no();
-      return;
-    }
+    if (!running) setRunning(true);
     sfx.ok();
     setSafe((s) => [...s, id]);
   }
@@ -506,6 +513,7 @@ export function HailPlay({ reduced, onSolved }: PlayProps) {
     setFallen(false);
     setHinted(false);
     setNudge(false);
+    window.setTimeout(() => setRunning(true), 900);
   }
 
   function hint() {
@@ -635,7 +643,7 @@ export function LocustsPlay({ onSolved }: PlayProps) {
   function gust() {
     if (doneRef.current) return;
     sfx.wind();
-    fillRef.current = Math.min(1, fillRef.current + 0.22);
+    fillRef.current = Math.min(1, fillRef.current + 0.34);
     setFill(fillRef.current);
     if (fillRef.current >= 1) {
       doneRef.current = true;
@@ -660,7 +668,7 @@ export function LocustsPlay({ onSolved }: PlayProps) {
           <Line>
             {done
               ? "The east wind brought locusts until the land was dark with them. They ate everything green the hail had left. Later a west wind hurled them into the Red Sea."
-              : "Hold the east wind, or send gusts, until the swarm arrives. Nothing like it had come on Egypt before — or would again."}
+              : "Send gusts of the east wind until the swarm arrives. A few taps are enough. You can also hold the wind. Nothing like it had come on Egypt before — or would again."}
           </Line>
         </p>
         <div className="meter" aria-valuenow={Math.round(fill * 100)} aria-valuemin={0} aria-valuemax={100} role="meter">
@@ -668,9 +676,12 @@ export function LocustsPlay({ onSolved }: PlayProps) {
         </div>
         {!done ? (
           <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn" onClick={gust}>
+              <Label>Send a gust</Label>
+            </button>
             <button
               type="button"
-              className="btn"
+              className="btn-line"
               onPointerDown={() => {
                 holding.current = true;
               }}
@@ -691,9 +702,6 @@ export function LocustsPlay({ onSolved }: PlayProps) {
               }}
             >
               <Label>Hold the east wind</Label>
-            </button>
-            <button type="button" className="btn-line" onClick={gust}>
-              <Label>Send a gust</Label>
             </button>
             <button type="button" className="btn-ghost" onClick={hint}>
               <Label>Hint</Label>

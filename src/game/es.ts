@@ -302,8 +302,8 @@ export const ES: Record<string, string> = {
     "Granizo y relámpagos sobre campos egipcios, con refugio cerca",
   "Hold the east wind": "Sostén el viento del este",
   "Send a gust": "Envía una ráfaga",
-  "Hold the east wind, or send gusts, until the swarm arrives. Nothing like it had come on Egypt before — or would again.":
-    "Sostén el viento del este, o envía ráfagas, hasta que llegue el enjambre. Nunca había venido sobre Egipto algo así — ni volvería a venir.",
+  "Send gusts of the east wind until the swarm arrives. A few taps are enough. You can also hold the wind. Nothing like it had come on Egypt before — or would again.":
+    "Envía ráfagas del viento del este hasta que llegue el enjambre. Unos toques bastan. También puedes sostener el viento. Nunca había venido sobre Egipto algo así — ni volvería a venir.",
   "The east wind brought locusts until the land was dark with them. They ate everything green the hail had left. Later a west wind hurled them into the Red Sea.":
     "El viento del este trajo langostas hasta que el país se oscureció con ellas. Se comieron todo lo verde que el granizo había dejado. Después un viento del oeste las arrojó al mar Rojo.",
   "A locust swarm darkening the sky and stripping the fields":

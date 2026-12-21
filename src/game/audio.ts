@@ -27,6 +27,16 @@ export function unlockAudio() {
   }
 }
 
+export function buzz() {
+  if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  try {
+    navigator.vibrate(45);
+  } catch {
+    /* some browsers throw if vibration is blocked */
+  }
+}
+
 function tone(freq: number, dur: number, type: OscillatorType, peak: number) {
   if (muted) return;
   unlockAudio();
@@ -54,6 +64,7 @@ export const sfx = {
     setTimeout(() => tone(523, 0.18, "sine", 0.05), 90);
   },
   no() {
+    buzz();
     tone(140, 0.16, "triangle", 0.05);
   },
   wind() {
