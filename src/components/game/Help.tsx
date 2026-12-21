@@ -1,6 +1,7 @@
 import { getMoreInfo } from "@/game/locale";
 import { LANGUAGES, chooseLanguage, useLanguage } from "@/game/i18n";
 import { toggleA11y, useA11y, type A11y } from "@/game/a11y";
+import { currentInstallPrompt, installApp, isInstalled, isIos, watchInstall } from "@/game/install";
 import { useEffect, useState } from "react";
 import { Label, TopBar } from "./ui";
 
@@ -97,35 +98,22 @@ export function Help({ muted, onToggleMute, onExit }: Props) {
 }
 
 function InstallBlock() {
-  const [prompt, setPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
-  const [ios, setIos] = useState(false);
+  const [ready, setReady] = useState(Boolean(currentInstallPrompt()));
+  const [installed, setInstalled] = useState(isInstalled);
+  const [ios] = useState(isIos);
 
   useEffect(() => {
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
-    setInstalled(standalone);
-    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
-    const onPrompt = (event: Event) => {
-      event.preventDefault();
-      setPrompt(event as BeforeInstallPromptEvent);
+    const pull = () => {
+      setReady(Boolean(currentInstallPrompt()));
+      setInstalled(isInstalled());
     };
-    const onInstalled = () => setInstalled(true);
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
+    pull();
+    return watchInstall(pull);
   }, []);
 
   async function install() {
-    if (!prompt) return;
-    await prompt.prompt();
-    const choice = await prompt.userChoice;
-    if (choice.outcome === "accepted") setInstalled(true);
-    setPrompt(null);
+    const outcome = await installApp();
+    if (outcome === "accepted") setInstalled(true);
   }
 
   return (
@@ -142,7 +130,7 @@ function InstallBlock() {
         </p>
       ) : (
         <>
-          {prompt ? (
+          {ready ? (
             <button type="button" className="btn" onClick={() => void install()}>
               <Label>Install</Label>
             </button>
@@ -159,11 +147,6 @@ function InstallBlock() {
     </section>
   );
 }
-
-type BeforeInstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-};
 
 function A11yRow({
   label,

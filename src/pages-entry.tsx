@@ -1,6 +1,9 @@
 import { StrictMode, useEffect, useState, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
+import { captureInstallPrompt } from "./game/install";
 import "./styles.css";
+
+captureInstallPrompt();
 
 function Boot() {
   const [App, setApp] = useState<ComponentType | null>(null);
