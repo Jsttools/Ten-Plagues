@@ -84,6 +84,18 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
             <Label>Shuffling the plagues…</Label>
           </p>
         )}
+        <div className="flex flex-wrap gap-2">
+          {bank?.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={selected === id ? "chip on" : "chip"}
+              onClick={() => setSelected((cur) => (cur === id ? null : id))}
+            >
+              {plagueById(id).short}
+            </button>
+          ))}
+        </div>
         <ol className="flex flex-col gap-2">
           {slots.map((id, index) => (
             <li key={index}>
@@ -124,18 +136,6 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
             </ul>
           </div>
         )}
-        <div className="flex flex-wrap gap-2">
-          {bank?.map((id) => (
-            <button
-              key={id}
-              type="button"
-              className={selected === id ? "chip on" : "chip"}
-              onClick={() => setSelected((cur) => (cur === id ? null : id))}
-            >
-              {plagueById(id).short}
-            </button>
-          ))}
-        </div>
         {!cleared ? (
           <button type="button" className="btn" disabled={!filled} onClick={check}>
             <Label>Check the order</Label>
