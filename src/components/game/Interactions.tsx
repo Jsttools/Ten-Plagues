@@ -53,10 +53,10 @@ export function BloodPlay({ reduced, onSolved }: PlayProps) {
           <Line>
             {struck
               ? "Aaron’s staff struck the water. The Nile, the canals, and the pools became blood. The fish died, and the river stank. No one could drink from it."
-              : "In the morning Pharaoh is at the Nile. Tap the water — Aaron strikes it with his staff."}
+              : "In the morning Pharʹaoh is at the Nile. Tap the water — Aaron strikes it with his staff."}
           </Line>
         </p>
-        {!struck && <Note>The Egyptian magicians imitated this sign. Pharaoh’s heart stayed hard.</Note>}
+        {!struck && <Note>The Egyptian magicians imitated this sign. Pharʹaoh’s heart stayed hard.</Note>}
         <NextStep>
           {!struck ? (
             <div className="flex flex-wrap gap-2">
@@ -250,7 +250,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
     sfx.ok();
     setPlaced((p) => ({ ...p, [land]: sign }));
     setPicked(null);
-    setNote("Right. The fourth plague drew a line Pharaoh could not ignore.");
+    setNote("Right. The fourth plague drew a line Pharʹaoh could not ignore.");
   }
 
   function hint() {
@@ -340,7 +340,7 @@ export function LivestockPlay({ onSolved }: PlayProps) {
         <p>
           <Line>
             {done
-              ? "Horses, donkeys, camels, cattle, and flocks of the Egyptians died. Pharaoh sent men to look — Israel’s livestock were untouched."
+              ? "Horses, donkeys, camels, cattle, and flocks of the Egyptians died. Pharʹaoh sent men to look — Israel’s livestock were untouched."
               : note}
           </Line>
         </p>
@@ -435,7 +435,7 @@ export function SoresPlay({ reduced, onSolved }: PlayProps) {
           <Line>
             {thrown
               ? "The ashes became fine dust over Egypt. Sores broke out on people and on animals. The magicians could not stand before Moses."
-              : "Take soot from a kiln and throw it toward the sky, in Pharaoh’s sight."}
+              : "Take soot from a kiln and throw it toward the sky, in Pharʹaoh’s sight."}
           </Line>
         </p>
         <NextStep>
@@ -872,7 +872,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
     sfx.night();
     setPassed(true);
     setNote(
-      "At midnight the destroyer passed through Egypt. He passed over this house. In every unmarked house the firstborn died — from Pharaoh’s house to the prisoner in the dungeon, and the firstborn of the livestock. Not one Israelite died.",
+      "At midnight the destroyer passed through Egypt. He passed over this house. In every unmarked house the firstborn died — from Pharʹaoh’s house to the prisoner in the dungeon, and the firstborn of the livestock. Not one Israelite died.",
     );
   }
 
@@ -957,7 +957,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
                 </Line>
               </blockquote>
               <p className="text-sm text-muted">
-                <Line>Exodus 12:31–32 — Pharaoh’s words that night.</Line>
+                <Line>Exodus 12:31–32 — Pharʹaoh’s words that night.</Line>
               </p>
               <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>
                 <Label>What it showed</Label>

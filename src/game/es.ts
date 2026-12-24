@@ -179,14 +179,14 @@ export const ES: Record<string, string> = {
   "Before the plagues": "Antes de las plagas",
   "Let my people go": "Deja salir a mi pueblo",
   "“Let my people go.”": "“Deja salir a mi pueblo.”",
-  "The Israelites were slaves in Egypt. Jehovah sent Moses and Aaron to Pharaoh with one message: let Israel go, so that they could serve him in the wilderness. Pharaoh said he did not know Jehovah, and he would not let them go. He made the work harder.":
+  "The Israelites were slaves in Egypt. Jehovah sent Moses and Aaron to Pharʹaoh with one message: let Israel go, so that they could serve him in the wilderness. Pharʹaoh said he did not know Jehovah, and he would not let them go. He made the work harder.":
     "Los israelitas eran esclavos en Egipto. Jehová envió a Moisés y a Aarón al faraón con un mensaje: deja salir a Israel para que le sirva en el desierto. El faraón dijo que no conocía a Jehová y no los dejaría ir. Hizo el trabajo más duro.",
-  "What did Jehovah tell Pharaoh to do?": "¿Qué le dijo Jehová al faraón que hiciera?",
+  "What did Jehovah tell Pharʹaoh to do?": "¿Qué le dijo Jehová al faraón que hiciera?",
   "Let my people go, so that they may serve me.":
     "Deja salir a mi pueblo para que me sirva.",
   "Leave the gods of Egypt alone and stay slaves.":
     "Deja en paz a los dioses de Egipto y quédate como esclavo.",
-  "That is Pharaoh’s stubbornness, not Jehovah’s command. The message was release — so Israel could worship.":
+  "That is Pharʹaoh’s stubbornness, not Jehovah’s command. The message was release — so Israel could worship.":
     "Eso es la terquedad del faraón, no la orden de Jehová. El mensaje era dejarlos salir — para que Israel adorara.",
   "Bring the first plague": "Trae la primera plaga",
   Plague: "Plaga",
@@ -194,9 +194,9 @@ export const ES: Record<string, string> = {
   "Who was touched.": "A quién afectó.",
   "Egypt’s gods.": "Los dioses de Egipto.",
   "Next plague": "Siguiente plaga",
-  "Pharaoh lets them leave": "El faraón los deja salir",
+  "Pharʹaoh lets them leave": "El faraón los deja salir",
   "They went out that night.": "Salieron aquella noche.",
-  "After the tenth plague Pharaoh told Moses and Aaron to take the people, the flocks, and the herds, and go. Israel left under a full moon, arranged by family and tribe — about 600,000 men, besides women and children, and a great mixed crowd who went to worship Jehovah too.":
+  "After the tenth plague Pharʹaoh told Moses and Aaron to take the people, the flocks, and the herds, and go. Israel left under a full moon, arranged by family and tribe — about 600,000 men, besides women and children, and a great mixed crowd who went to worship Jehovah too.":
     "Después de la décima plaga, el faraón dijo a Moisés y a Aarón que se llevaran al pueblo, los rebaños y el ganado, y se fueran. Israel salió bajo la luna llena, organizado por familias y tribus — unos 600.000 hombres, además de mujeres y niños, y una gran multitud mixta que también fue a adorar a Jehová.",
   "“For this very reason I have let you remain: to show my power and to have my name declared in all the earth.”":
     "“Te he dejado vivir por esta razón: para demostrar mi poder en tu caso y para que se proclame mi nombre por toda la tierra.”",
@@ -234,11 +234,11 @@ export const ES: Record<string, string> = {
   "Strike with the staff": "Golpea con el bastón",
   "The Nile at dawn, still water": "El Nilo al amanecer, agua quieta",
   "The Nile turned to blood, with dead fish": "El Nilo convertido en sangre, con peces muertos",
-  "In the morning Pharaoh is at the Nile. Tap the water — Aaron strikes it with his staff.":
+  "In the morning Pharʹaoh is at the Nile. Tap the water — Aaron strikes it with his staff.":
     "Por la mañana el faraón está en el Nilo. Toca el agua — Aarón la golpea con su bastón.",
   "Aaron’s staff struck the water. The Nile, the canals, and the pools became blood. The fish died, and the river stank. No one could drink from it.":
     "El bastón de Aarón golpeó el agua. El Nilo, los canales y los estanques se convirtieron en sangre. Los peces murieron y el río empezó a oler mal. Nadie podía beber de él.",
-  "The Egyptian magicians imitated this sign. Pharaoh’s heart stayed hard.":
+  "The Egyptian magicians imitated this sign. Pharʹaoh’s heart stayed hard.":
     "Los magos de Egipto imitaron esta señal. El corazón del faraón siguió terco.",
   "The beds": "Las camas",
   "The ovens": "Los hornos",
@@ -268,7 +268,7 @@ export const ES: Record<string, string> = {
     "Desde esta plaga, Jehová apartó a Gosén. Coloca las dos señales.",
   "Choose a sign first, then tap Egypt or Goshen.":
     "Elige una señal primero y luego toca Egipto o Gosén.",
-  "Right. The fourth plague drew a line Pharaoh could not ignore.":
+  "Right. The fourth plague drew a line Pharʹaoh could not ignore.":
     "Bien. La cuarta plaga trazó una línea que el faraón no pudo ignorar.",
   "Flies on the houses of Egypt. None in Goshen.":
     "Tábanos en las casas de Egipto. Ninguno en Gosén.",
@@ -284,14 +284,14 @@ export const ES: Record<string, string> = {
     "Jehová hizo distinción. No murió ni un animal de Israel. La peste fue sobre los rebaños de Egipto.",
   "Died in the pestilence": "Murió en la peste",
   "Not one died": "No murió ni uno",
-  "Horses, donkeys, camels, cattle, and flocks of the Egyptians died. Pharaoh sent men to look — Israel’s livestock were untouched.":
+  "Horses, donkeys, camels, cattle, and flocks of the Egyptians died. Pharʹaoh sent men to look — Israel’s livestock were untouched.":
     "Murieron caballos, asnos, camellos, vacas y rebaños de los egipcios. El faraón mandó a mirar — el ganado de Israel estaba intacto.",
   "Egyptian horses, cattle, and flocks": "Caballos, vacas y rebaños de Egipto",
   "Israelite flocks in Goshen": "Rebaños israelitas en Gosén",
   "Still herds in an Egyptian field, and a living flock beyond the canal":
     "Rebaños quietos en un campo egipcio, y un rebaño vivo al otro lado del canal",
   "Throw the ashes": "Lanza las cenizas",
-  "Take soot from a kiln and throw it toward the sky, in Pharaoh’s sight.":
+  "Take soot from a kiln and throw it toward the sky, in Pharʹaoh’s sight.":
     "Toma hollín de un horno y lánzalo hacia el cielo, a la vista del faraón.",
   "The ashes became fine dust over Egypt. Sores broke out on people and on animals. The magicians could not stand before Moses.":
     "Las cenizas se convirtieron en polvo fino sobre Egipto. Salieron llagas en las personas y los animales. Los magos no podían ponerse de pie delante de Moisés.",
@@ -358,11 +358,11 @@ export const ES: Record<string, string> = {
     "Cuenco, dintel, poste izquierdo, poste derecho. Esa es la señal que dio Jehová.",
   "Not yet. The blood has to be on both doorposts and the lintel. An unmarked house is not passed over.":
     "Todavía no. La sangre tiene que estar en los dos postes y en el dintel. Una casa sin marca no es pasada por alto.",
-  "At midnight the destroyer passed through Egypt. He passed over this house. In every unmarked house the firstborn died — from Pharaoh’s house to the prisoner in the dungeon, and the firstborn of the livestock. Not one Israelite died.":
+  "At midnight the destroyer passed through Egypt. He passed over this house. In every unmarked house the firstborn died — from Pharʹaoh’s house to the prisoner in the dungeon, and the firstborn of the livestock. Not one Israelite died.":
     "A medianoche el destructor pasó por Egipto. Pasó por alto esta casa. En cada casa sin marca murió el primogénito — desde la casa del faraón hasta el preso de la cárcel, y el primogénito del ganado. No murió ni un israelita.",
   "An Israelite doorway at night, bowl and hyssop ready, full moon above":
     "Una puerta israelita de noche, cuenco e hisopo listos, luna llena arriba",
-  "Exodus 12:31–32 — Pharaoh’s words that night.":
+  "Exodus 12:31–32 — Pharʹaoh’s words that night.":
     "Éxodo 12:31–32 — las palabras del faraón aquella noche.",
   "Continue at plague 1": "Continúa en la plaga 1",
   "Continue at plague 2": "Continúa en la plaga 2",

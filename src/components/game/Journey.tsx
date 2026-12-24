@@ -109,11 +109,11 @@ export function Journey({
             </h1>
             <p>
               <Label>
-                The Israelites were slaves in Egypt. Jehovah sent Moses and Aaron to Pharaoh with one message: let Israel go, so that they could serve him in the wilderness. Pharaoh said he did not know Jehovah, and he would not let them go. He made the work harder.
+                The Israelites were slaves in Egypt. Jehovah sent Moses and Aaron to Pharʹaoh with one message: let Israel go, so that they could serve him in the wilderness. Pharʹaoh said he did not know Jehovah, and he would not let them go. He made the work harder.
               </Label>
             </p>
             <p>
-              <Label>What did Jehovah tell Pharaoh to do?</Label>
+              <Label>What did Jehovah tell Pharʹaoh to do?</Label>
             </p>
             <button
               type="button"
@@ -140,7 +140,7 @@ export function Journey({
             {miss && (
               <p className="text-sm text-crimson">
                 <Label>
-                  That is Pharaoh’s stubbornness, not Jehovah’s command. The message was release — so Israel could worship.
+                  That is Pharʹaoh’s stubbornness, not Jehovah’s command. The message was release — so Israel could worship.
                 </Label>
               </p>
             )}
@@ -202,7 +202,7 @@ export function Journey({
                 else go(plague.id + 1);
               }}
             >
-              <Label>{plague.id === 10 ? "Pharaoh lets them leave" : "Next plague"}</Label>
+              <Label>{plague.id === 10 ? "Pharʹaoh lets them leave" : "Next plague"}</Label>
             </button>
             <button type="button" className="btn-ghost" onClick={() => setPhase("play")}>
               <Label>Try this one again</Label>
@@ -235,7 +235,7 @@ export function Journey({
             </h1>
             <p>
               <Label>
-                After the tenth plague Pharaoh told Moses and Aaron to take the people, the flocks, and the herds, and go. Israel left under a full moon, arranged by family and tribe — about 600,000 men, besides women and children, and a great mixed crowd who went to worship Jehovah too.
+                After the tenth plague Pharʹaoh told Moses and Aaron to take the people, the flocks, and the herds, and go. Israel left under a full moon, arranged by family and tribe — about 600,000 men, besides women and children, and a great mixed crowd who went to worship Jehovah too.
               </Label>
             </p>
             <blockquote className="text-2xl leading-snug text-gold-2">
