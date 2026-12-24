@@ -21,6 +21,18 @@ function Line({ children }: { children: string }) {
   return <>{usePhrase(children)}</>;
 }
 
+function useMiss() {
+  const [miss, setMiss] = useState<string | null>(null);
+  const timer = useRef(0);
+  function flash(id: string) {
+    setMiss(null);
+    window.clearTimeout(timer.current);
+    window.requestAnimationFrame(() => setMiss(id));
+    timer.current = window.setTimeout(() => setMiss(null), 520);
+  }
+  return [miss, flash] as const;
+}
+
 export function BloodPlay({ reduced, onSolved }: PlayProps) {
   const [struck, setStruck] = useState(false);
   const [misses, setMisses] = useState(0);
@@ -97,6 +109,7 @@ export function FrogsPlay({ onSolved }: PlayProps) {
   const [misses, setMisses] = useState(0);
   const [hinted, setHinted] = useState(false);
   const [note, setNote] = useState("Tap every place the account names. There is one claim that is wrong.");
+  const [miss, flash] = useMiss();
   const done = found.length === FROG_PLACES.length;
 
   function tapPlace(id: string) {
@@ -108,6 +121,7 @@ export function FrogsPlay({ onSolved }: PlayProps) {
   function tapWrong() {
     if (done) return;
     sfx.no();
+    flash("wrong");
     setMisses((n) => n + 1);
     setNote("Not only the riverbank. The frogs came up into the houses — beds, ovens, and bowls.");
   }
@@ -139,7 +153,7 @@ export function FrogsPlay({ onSolved }: PlayProps) {
               <Line>{place.label}</Line>
             </button>
           ))}
-          <button type="button" className="choice" onClick={tapWrong}>
+          <button type="button" className={miss === "wrong" ? "choice miss" : "choice"} onClick={tapWrong}>
             <Label>Only along the river, not indoors</Label>
           </button>
         </div>
@@ -222,6 +236,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
   const [misses, setMisses] = useState(0);
   const [hinted, setHinted] = useState(false);
   const [note, setNote] = useState("From this plague on, Jehovah set Goshen apart. Place both signs.");
+  const [miss, flash] = useMiss();
   const done = placed.egypt === "swarm" && placed.goshen === "spared";
 
   function place(land: "egypt" | "goshen") {
@@ -238,6 +253,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
     const correct = (land === "egypt" && sign === "swarm") || (land === "goshen" && sign === "spared");
     if (!correct) {
       sfx.no();
+      flash(land);
       setMisses((n) => n + 1);
       setNote(
         land === "goshen"
@@ -264,7 +280,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
       <Frame src={ART.flies} alt="Flies swarming an Egyptian house while Goshen’s tents stay quiet">
         <button
           type="button"
-          className={placed.egypt ? "land left good" : "land left"}
+          className={`${placed.egypt ? "land left good" : "land left"}${miss === "egypt" ? " miss" : ""}`}
           onClick={() => place("egypt")}
         >
           <Label>Egypt</Label>
@@ -272,7 +288,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
         </button>
         <button
           type="button"
-          className={placed.goshen ? "land right good" : "land right"}
+          className={`${placed.goshen ? "land right good" : "land right"}${miss === "goshen" ? " miss" : ""}`}
           onClick={() => place("goshen")}
         >
           <Label>Goshen</Label>
@@ -318,6 +334,7 @@ export function LivestockPlay({ onSolved }: PlayProps) {
   const [misses, setMisses] = useState(0);
   const [hinted, setHinted] = useState(false);
   const [note, setNote] = useState("A pestilence is coming on the livestock in the field. Mark each herd.");
+  const [miss, flash] = useMiss();
   const done = marks.egypt === "died" && marks.israel === "lived";
 
   function mark(who: "egypt" | "israel", value: "died" | "lived") {
@@ -325,6 +342,7 @@ export function LivestockPlay({ onSolved }: PlayProps) {
     const correct = (who === "egypt" && value === "died") || (who === "israel" && value === "lived");
     if (!correct) {
       sfx.no();
+      flash(`${who}-${value}`);
       setMisses((n) => n + 1);
       setNote("Jehovah made a distinction. Not one of Israel’s animals died. The pestilence was on Egypt’s herds.");
       return;
@@ -347,12 +365,16 @@ export function LivestockPlay({ onSolved }: PlayProps) {
         <HerdRow
           title="Egyptian horses, cattle, and flocks"
           value={marks.egypt}
+          miss={miss}
+          who="egypt"
           onDied={() => mark("egypt", "died")}
           onLived={() => mark("egypt", "lived")}
         />
         <HerdRow
           title="Israelite flocks in Goshen"
           value={marks.israel}
+          miss={miss}
+          who="israel"
           onDied={() => mark("israel", "died")}
           onLived={() => mark("israel", "lived")}
         />
@@ -382,11 +404,15 @@ export function LivestockPlay({ onSolved }: PlayProps) {
 function HerdRow({
   title,
   value,
+  miss,
+  who,
   onDied,
   onLived,
 }: {
   title: string;
   value: "died" | "lived" | undefined;
+  miss: string | null;
+  who: string;
   onDied: () => void;
   onLived: () => void;
 }) {
@@ -396,10 +422,10 @@ function HerdRow({
         <Line>{title}</Line>
       </p>
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={value === "died" ? "chip on" : "chip"} onClick={onDied}>
+        <button type="button" className={miss === `${who}-died` ? "chip miss" : value === "died" ? "chip on" : "chip"} onClick={onDied}>
           <Label>Died in the pestilence</Label>
         </button>
-        <button type="button" className={value === "lived" ? "chip on" : "chip"} onClick={onLived}>
+        <button type="button" className={miss === `${who}-lived` ? "chip miss" : value === "lived" ? "chip on" : "chip"} onClick={onLived}>
           <Label>Not one died</Label>
         </button>
       </div>
@@ -742,6 +768,7 @@ export function DarknessPlay({ onSolved }: PlayProps) {
   const [misses, setMisses] = useState(0);
   const [hinted, setHinted] = useState(false);
   const [note, setNote] = useState("Light only the homes in Goshen. Egypt’s lamps will not burn.");
+  const [miss, flash] = useMiss();
   const goshen = ["g1", "g2", "g3"];
   const done = goshen.every((id) => lit.includes(id));
 
@@ -749,6 +776,7 @@ export function DarknessPlay({ onSolved }: PlayProps) {
     if (done) return;
     if (!israel) {
       sfx.no();
+      flash(id);
       setMisses((n) => n + 1);
       setNote("That house is in Egypt. For three days no one could see another person or get up. The light is in Israel’s dwellings.");
       return;
@@ -761,10 +789,10 @@ export function DarknessPlay({ onSolved }: PlayProps) {
   return (
     <>
       <Frame src={ART.darkness} alt="Thick darkness over Egypt, with Goshen’s houses glowing">
-        <button type="button" className="lamp" style={{ left: "16%", top: "72%" }} onClick={() => light("e1", false)} aria-label="Egyptian house, still dark">
+        <button type="button" className={miss === "e1" ? "lamp miss" : "lamp"} style={{ left: "16%", top: "72%" }} onClick={() => light("e1", false)} aria-label="Egyptian house, still dark">
           <span className="sr">Egypt</span>
         </button>
-        <button type="button" className="lamp" style={{ left: "30%", top: "78%" }} onClick={() => light("e2", false)} aria-label="Egyptian house, still dark">
+        <button type="button" className={miss === "e2" ? "lamp miss" : "lamp"} style={{ left: "30%", top: "78%" }} onClick={() => light("e2", false)} aria-label="Egyptian house, still dark">
           <span className="sr">Egypt</span>
         </button>
         {goshen.map((id, i) => (
@@ -799,7 +827,7 @@ export function DarknessPlay({ onSolved }: PlayProps) {
               {lit.includes(id) ? `Goshen home ${i + 1} — lit` : `Light Goshen home ${i + 1}`}
             </button>
           ))}
-          <button type="button" className="chip" onClick={() => light("e1", false)}>
+          <button type="button" className={miss === "e1" ? "chip miss" : "chip"} onClick={() => light("e1", false)}>
             <Label>Egyptian house</Label>
           </button>
         </div>
@@ -844,6 +872,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
   );
   const ready = dipped && MARKS.every((m) => marks.includes(m));
   const next = MARKS.find((m) => !marks.includes(m));
+  const [miss, flash] = useMiss();
 
   function dip() {
     if (dipped) return;
@@ -855,6 +884,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
   function mark(id: (typeof MARKS)[number]) {
     if (!dipped) {
       sfx.no();
+      flash(id);
       setMisses((n) => n + 1);
       setNote("Dip the bunch of hyssop in the bowl first.");
       return;
@@ -885,6 +915,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
 
   function zoneClass(id: (typeof MARKS)[number], base: string) {
     if (marks.includes(id)) return `${base} marked`;
+    if (miss === id) return `${base} miss`;
     if (dipped && next === id) return `${base} next`;
     return base;
   }
