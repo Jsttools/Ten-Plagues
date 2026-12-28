@@ -261,7 +261,17 @@
 }
 
 .choice.bad {
+  position: relative;
   border-color: var(--color-crimson);
+  background: color-mix(in srgb, var(--color-crimson) 16%, var(--color-ink-2));
+}
+
+.big-x {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--color-crimson);
 }
 
 .zone {

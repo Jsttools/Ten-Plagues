@@ -46,6 +46,7 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [correctCount, setCorrectCount] = useState(0);
+  const [misses, setMisses] = useState<Question[]>([]);
   const [reported, setReported] = useState(false);
 
   useEffect(() => {
@@ -71,6 +72,7 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
       setCorrectCount((n) => n + 1);
     } else {
       sfx.no();
+      setMisses((list) => [...list, question]);
     }
   }
 
@@ -108,32 +110,27 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
                     onClick={() => choose(option)}
                     disabled={picked != null}
                   >
-                    {option}
+                    {bad && (
+                      <span className="big-x" aria-hidden="true">
+                        ✕
+                      </span>
+                    )}
+                    <span>{option}</span>
                   </button>
                 );
               })}
             </div>
             {picked && (
-              <>
-                <p className="text-sm text-muted">
-                  {picked !== question.answer && (
-                    <>
-                      <Label>This was plague</Label> {question.plague.id}: {question.plague.short}.{" "}
-                    </>
-                  )}
-                  {question.plague.scripture}. {kind === "effect" ? question.plague.affected : question.plague.godNote}
-                </p>
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    setPicked(null);
-                    setIndex((n) => n + 1);
-                  }}
-                >
-                  <Label>{index + 1 === questions.length ? "See the score" : "Next"}</Label>
-                </button>
-              </>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setPicked(null);
+                  setIndex((n) => n + 1);
+                }}
+              >
+                <Label>{index + 1 === questions.length ? "See the score" : "Next"}</Label>
+              </button>
             )}
           </>
         )}
@@ -153,6 +150,18 @@ export function MatchMode({ kind, muted, best, onToggleMute, onExit, onScore }: 
                   : "The record is still there if you want to read a plague again, then retry."}
               </Label>
             </p>
+            {misses.length > 0 && (
+              <ul className="flex flex-col gap-2 text-sm">
+                {misses.map((item) => (
+                  <li key={item.plague.id} className="rounded-xl border border-line bg-ink-2 p-3">
+                    <p className="font-medium">
+                      <span className="text-crimson">✕</span> {item.plague.short}
+                    </p>
+                    <p className="text-muted">{kind === "effect" ? item.plague.effect : item.plague.god}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
             <button type="button" className="btn" onClick={onExit}>
               Back
             </button>
