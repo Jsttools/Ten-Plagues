@@ -824,7 +824,11 @@ export function DarknessPlay({ onSolved }: PlayProps) {
               className={lit.includes(id) ? "chip on" : "chip"}
               onClick={() => light(id, true)}
             >
-              {lit.includes(id) ? `Goshen home ${i + 1} — lit` : `Light Goshen home ${i + 1}`}
+              {lit.includes(id) ? (
+                <Label>{`Goshen home ${i + 1} — lit`}</Label>
+              ) : (
+                <Label>{`Light Goshen home ${i + 1}`}</Label>
+              )}
             </button>
           ))}
           <button type="button" className={miss === "e1" ? "chip miss" : "chip"} onClick={() => light("e1", false)}>
