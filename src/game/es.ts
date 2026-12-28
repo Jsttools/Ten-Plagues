@@ -396,7 +396,7 @@ export const ES: Record<string, string> = {
   Cow: "Vaca",
   Sheep: "Oveja",
   Horse: "Caballo",
-  "Tábanos — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.":
+  "Gadflies — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.":
     "Los tábanos — moscas grandes que pican — llenaron las casas de los egipcios. La Biblia llama a la región librada la tierra de Gosén.",
   "Egyptian house, still dark": "Casa egipcia, todavía a oscuras",
   "Light Goshen home 1": "Enciende la casa de Gosén 1",

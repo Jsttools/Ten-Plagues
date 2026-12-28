@@ -312,7 +312,7 @@ export function FliesPlay({ onSolved }: PlayProps) {
             </button>
           ))}
         </div>
-        <Note>Tábanos — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.</Note>
+        <Note>Gadflies — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.</Note>
         <NextStep>
           {done ? (
             <button type="button" className="btn" onClick={() => onSolved(rate(misses, hinted))}>

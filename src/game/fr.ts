@@ -332,7 +332,7 @@ export const FR: Record<string, string> = {
   "Right. The fourth plague drew a line Pharʹaoh could not ignore.":
     "Juste. La quatrième plaie a tracé une ligne que Pharaon ne pouvait pas ignorer.",
   "Flies on the houses of Egypt. None in Goshen.": "Des taons sur les maisons d’Égypte. Aucun à Gochèn.",
-  "Tábanos — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.":
+  "Gadflies — large biting flies — filled Egyptian houses. The Bible calls the spared region the land of Goshen.":
     "Les taons — de grosses mouches qui piquent — ont rempli les maisons égyptiennes. La Bible appelle la région épargnée le pays de Gochèn.",
   "A pestilence is coming on the livestock in the field. Mark each herd.":
     "Une peste arrive sur le bétail qui est dans les champs. Marque chaque troupeau.",
