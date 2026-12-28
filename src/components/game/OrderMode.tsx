@@ -107,8 +107,19 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
                 onClick={() => place(index)}
               >
                 <span className="num">{index + 1}</span>
+                {wrong.includes(index) && (
+                  <span className="big-x" aria-hidden="true">
+                    ✕
+                  </span>
+                )}
                 <span>
-                  {id ? plagueById(id).short : <Label>Empty</Label>}
+                  {id ? (
+                    plagueById(id).short
+                  ) : selected != null ? (
+                    plagueById(selected).short
+                  ) : (
+                    <Label>Empty</Label>
+                  )}
                   {cleared && id ? ` — ${plagueById(id).effect}` : ""}
                 </span>
               </button>

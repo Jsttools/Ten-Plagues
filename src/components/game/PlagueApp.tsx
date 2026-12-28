@@ -150,12 +150,15 @@ export function PlagueApp() {
               </button>
               <button type="button" className="btn-line" onClick={() => setMode("order")}>
                 <Label>Put the ten in order</Label>
+                {save.stars.order ? <Stars n={save.stars.order} /> : null}
               </button>
               <button type="button" className="btn-line" onClick={() => setMode("effect")}>
                 <Label>Match each plague to its effect</Label>
+                {save.stars.effect ? <Stars n={save.stars.effect} /> : null}
               </button>
               <button type="button" className="btn-ghost" onClick={() => setMode("gods")}>
                 <Label>Which gods were powerless?</Label>
+                {save.stars.gods ? <Stars n={save.stars.gods} /> : null}
               </button>
               <button type="button" className="btn-ghost" onClick={() => setMode("record")}>
                 <Label>Read the record</Label>

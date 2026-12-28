@@ -882,7 +882,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
     if (dipped) return;
     sfx.ok();
     setDipped(true);
-    setNote("The hyssop is wet. Mark the lintel first — then both doorposts.");
+    setNote("Still needed: Lintel.");
   }
 
   function mark(id: (typeof MARKS)[number]) {
@@ -898,7 +898,7 @@ export function PassoverPlay({ reduced, onSolved }: PlayProps) {
     const nextMarks = [...marks, id];
     setMarks(nextMarks);
     const left = MARKS.filter((m) => !nextMarks.includes(m));
-    setNote(left.length ? `Still needed: ${left.map((m) => MARK_LABEL[m]).join(", ")}.` : "All three are marked. Let midnight come.");
+    setNote(left.length ? `Still needed: ${MARK_LABEL[left[0]]}.` : "All three are marked. Let midnight come.");
   }
 
   function midnight() {
