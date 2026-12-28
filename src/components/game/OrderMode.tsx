@@ -113,13 +113,7 @@ export function OrderMode({ muted, best, onToggleMute, onExit, onScore }: Props)
                   </span>
                 )}
                 <span>
-                  {id ? (
-                    plagueById(id).short
-                  ) : selected != null ? (
-                    plagueById(selected).short
-                  ) : (
-                    <Label>Empty</Label>
-                  )}
+                  {id ? plagueById(id).short : <Label>Empty</Label>}
                   {cleared && id ? ` — ${plagueById(id).effect}` : ""}
                 </span>
               </button>
